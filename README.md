@@ -12,7 +12,12 @@ The same prompt, given to different models, with the results published as they c
 | Tool | Claude Code | opencode |
 | Time | 14m 8s | 36m 1s |
 | Cost | $2.20 (calculated at API list price) | $0.30 (reported by opencode) |
-| Output tokens, including reasoning | 52,282 | 303,354 |
+| Input tokens, not cached | 18 | 73,802 |
+| Input tokens, written to cache | 125,174 | 0 |
+| Input tokens, read from cache | 769,175 | 34,337,920 |
+| Output tokens | 52,282 (includes reasoning) | 106,186 |
+| Reasoning tokens | in output | 197,168 |
+| Total tokens | 946,649 | 34,715,076 |
 | Final context size | 125,791 | 370,602 |
 | Model requests | 9 | 124 |
 | File size | 57.6 KB | 195.9 KB |

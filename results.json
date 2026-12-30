@@ -2,21 +2,57 @@
   "date": "2026-12-30",
   "runs": [
     {
-      "id": "claude", "model": "Claude Opus 5.6", "effort": "low", "harness": "Claude Code",
-      "wall_seconds": 848, "model_requests": 9, "tool_calls": 17,
-      "tokens": { "uncached_input": 18, "cache_write_1h": 125174, "cache_read": 769175, "output_including_reasoning": 52282 },
+      "id": "claude",
+      "model": "Claude Opus 5.6",
+      "effort": "low",
+      "harness": "Claude Code",
+      "wall_seconds": 848,
+      "model_requests": 9,
+      "tool_calls": 17,
+      "tokens": {
+        "uncached_input": 18,
+        "cache_write_1h": 125174,
+        "cache_read": 769175,
+        "output_including_reasoning": 52282
+      },
       "final_context_tokens": 125791,
-      "cost_usd": 2.20, "cost_source": "calculated from logged tokens at Anthropic API list prices",
-      "price_per_mtok_usd": { "input": 4, "cache_write_1h": 8, "cache_read": 0.20, "output": 20 },
-      "file_bytes": 57645, "file_lines": 796
+      "cost_usd": 2.2,
+      "cost_source": "calculated from logged tokens at Anthropic API list prices",
+      "price_per_mtok_usd": {
+        "input": 4,
+        "cache_write_1h": 8,
+        "cache_read": 0.2,
+        "output": 20
+      },
+      "file_bytes": 57645,
+      "file_lines": 796
     },
     {
-      "id": "deepseek", "model": "DeepSeek Flash v4.1 (1214)", "effort": "max", "harness": "opencode 2.7.0",
-      "wall_seconds": 2161, "model_requests": 124, "tool_calls": 125,
-      "tokens": { "uncached_input": 73802, "cache_write": 0, "cache_read": 34337920, "output_including_reasoning": 303354 },
+      "id": "deepseek",
+      "model": "DeepSeek Flash v4.1 (1214)",
+      "effort": "max",
+      "harness": "opencode 2.7.0",
+      "wall_seconds": 2161,
+      "model_requests": 124,
+      "tool_calls": 125,
+      "tokens": {
+        "uncached_input": 73802,
+        "cache_write": 0,
+        "cache_read": 34337920,
+        "output": 106186,
+        "reasoning": 197168
+      },
       "final_context_tokens": 370602,
-      "cost_usd": 0.296, "cost_source": "reported by opencode",
-      "file_bytes": 195889, "file_lines": 3321
+      "cost_usd": 0.296,
+      "cost_source": "reported by opencode",
+      "file_bytes": 195889,
+      "file_lines": 3321,
+      "price_per_mtok_usd": {
+        "input": 0.15,
+        "cache_read": 0.003,
+        "output_and_reasoning": 0.6,
+        "source": "derived from per-request costs logged by opencode"
+      }
     }
   ]
 }

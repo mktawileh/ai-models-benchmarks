@@ -45,6 +45,7 @@ figcaption p{margin:4px 0 12px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:11px 20px 11px 0;border-top:1px solid var(--line);vertical-align:top}
 thead th{border:0}tbody th{font-weight:400;color:var(--mute)}
+td,th{white-space:nowrap}.sum th,.sum td{font-weight:700;color:var(--ink)}
 ul{padding-left:1.2em;max-width:70ch;margin-top:12px}li{margin:8px 0}
 details{margin-top:16px;border:1px solid var(--line);border-radius:6px}
 summary{padding:12px 18px;cursor:pointer;font-weight:600}
@@ -96,18 +97,20 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line)}
 </section>
 
 <section aria-labelledby="c">
-  <h2 id="c">Where the money went</h2>
-  <p>DeepSeek processed 34.7 million tokens in total, against 0.9 million for Claude. Nearly all of them were cached context, re-read on each of its 124 requests.</p>
+  <h2 id="c">Tokens and cost, line by line</h2>
+  <p>DeepSeek processed 34.7 million tokens in total, against 0.9 million for Claude. Nearly all of them were cached context, re-read on each of its 124 requests. Claude's bill is mostly output and cache writes.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Token breakdown"><table>
-    <thead><tr><th>Tokens</th><th class="key a">Claude</th><th>Claude cost</th><th class="key b">DeepSeek</th></tr></thead>
+    <thead><tr><th>Tokens</th><th class="key a">Claude</th><th>Cost</th><th class="key b">DeepSeek</th><th>Cost</th></tr></thead>
     <tbody>
-    <tr><th>Uncached input</th><td>18</td><td>$0.00</td><td>73,802</td></tr>
-    <tr><th>Cache write (1 hour)</th><td>125,174</td><td>$1.00</td><td>0</td></tr>
-    <tr><th>Cache read</th><td>769,175</td><td>$0.15</td><td>34,337,920</td></tr>
-    <tr><th>Output</th><td>52,282</td><td>$1.05</td><td>303,354</td></tr>
-    <tr><th>Total</th><td>946,649</td><td>$2.20</td><td>34,715,076 ($0.296)</td></tr>
+    <tr><th>Input, not cached</th><td>18</td><td>$0.000</td><td>73,802</td><td>$0.011</td></tr>
+    <tr><th>Input, written to cache</th><td>125,174</td><td>$1.001</td><td>0</td><td>$0.000</td></tr>
+    <tr><th>Input, read from cache</th><td>769,175</td><td>$0.154</td><td>34,337,920</td><td>$0.103</td></tr>
+    <tr><th>Output</th><td>52,282</td><td>$1.046</td><td>106,186</td><td>$0.064</td></tr>
+    <tr><th>Reasoning</th><td>In output</td><td>In output</td><td>197,168</td><td>$0.118</td></tr>
+    <tr class="sum"><th>Total</th><td>946,649</td><td>$2.201</td><td>34,715,076</td><td>$0.296</td></tr>
+    <tr><th>Share of input read from cache</th><td>86.0%</td><td></td><td>99.8%</td><td></td></tr>
     </tbody></table></div>
-  <p class="mute" style="margin-top:14px">Opus 5.6 list price per million tokens: $4 input, $8 one-hour cache write, $0.20 cache read, $20 output. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>, checked 30 December 2026.</p>
+  <p class="mute" style="margin-top:14px">Prices per million tokens. Opus 5.6: $4 input, $8 one-hour cache write, $0.20 cache read, $20 output, from <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's price list</a> on 30 December 2026. DeepSeek: $0.15 input, $0.003 cache read, $0.60 output and reasoning, worked out from the cost opencode logged for each request. Token counts come from the Claude Code and opencode session logs.</p>
 </section>
 
 <section aria-labelledby="k">
