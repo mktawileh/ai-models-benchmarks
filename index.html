@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Opus 5.6 vs DeepSeek Flash v4.1: one prompt, two pages</title>
+<meta name="description" content="The same landing page and mini-game prompt, run once on Claude Opus 5.6 (low) and once on DeepSeek Flash v4.1 (max). Time, tokens, cost and both playable results.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='8' fill='%23c4432b'/%3E%3Crect x='3' y='18' width='15' height='8' fill='%232f6fb5'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fbfbfa;--ink:#1b1d20;--mute:#5c6168;--line:#d9dbde;--track:#ecedef;--a:#c4432b;--b:#2f6fb5}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--ink:#eceef0;--mute:#a0a6ae;--line:#33373d;--track:#24272c;--a:#e8694f;--b:#5d9ee6}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:clamp(28px,6vw,80px) clamp(16px,4vw,48px)}
+main{max-width:1160px;margin:auto}
+h1{font-size:clamp(32px,5.2vw,60px);line-height:1.06;letter-spacing:-.03em;font-weight:700;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(23px,2.6vw,30px);line-height:1.2;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:20px;line-height:1.3}
+p{max-width:66ch}
+section{margin-top:clamp(52px,7vw,88px)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.lead{font-size:20px;margin-top:22px}
+.mute{color:var(--mute)}
+.a{--c:var(--a)}.b{--c:var(--b)}
+.key::before{content:"";display:inline-block;width:.7em;height:.7em;background:var(--c);margin-right:.5em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.views button{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shot{display:block;border:1px solid var(--line);aspect-ratio:16/10;overflow:hidden;background:var(--track)}
+.shot img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{margin-top:14px}
+figcaption p{margin:4px 0 12px}
+.open{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.open:hover{background:var(--c);color:var(--bg)}
+.metric{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.metric small{display:block;font-size:15px;line-height:1.4;color:var(--mute);font-weight:400}
+.metric dt{font-weight:600}
+.metric dd{display:grid;gap:8px;align-content:center}
+.bar{display:grid;grid-template-columns:1fr 6.6em;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:16px;background:linear-gradient(var(--c),var(--c)) 0/max(2px,var(--w)) 100% no-repeat,var(--track)}
+.bar b{font-weight:600;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 20px}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 20px 11px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border:0}tbody th{font-weight:400;color:var(--mute)}
+ul{padding-left:1.2em;max-width:70ch;margin-top:12px}li{margin:8px 0}
+details{margin-top:16px;border:1px solid var(--line);border-radius:6px}
+summary{padding:12px 18px;cursor:pointer;font-weight:600}
+pre{padding:18px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;max-height:520px;overflow:auto}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.metric{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Claude Opus 5.6 vs DeepSeek Flash v4.1</h1>
+  <p class="lead">Both got the same prompt: invent a brand, then build its landing page with a playable game inside, in one HTML file. Claude finished 2.5 times faster. DeepSeek cost about a seventh as much.</p>
+</header>
+
+<section aria-labelledby="r">
+  <h2 id="r">What they built</h2>
+  <p class="mute">Both chose the sea. Open each one and play it before you look at the numbers.</p>
+  <div class="views" role="group" aria-label="Screenshot shown">
+    <button data-v="hero" aria-pressed="true">Landing page</button><button data-v="game" aria-pressed="false">Game</button><button data-v="mobile" aria-pressed="false">Mobile</button>
+  </div>
+  <div class="pair">
+    <figure class="a">
+      <a class="shot" href="claude/" aria-label="Open the Claude page"><img data-m="claude" src="assets/claude-hero.webp" width="1440" height="900" alt="Low &amp; Daughters landing page by Claude Opus 5.6"></a>
+      <figcaption><h3 class="key">Claude Opus 5.6, low effort</h3>
+      <p>Low &amp; Daughters, foghorn makers. You aim a foghorn from a rock and turn ships away before they hit it.</p>
+      <a class="open" href="claude/">Play Low &amp; Daughters</a></figcaption>
+    </figure>
+    <figure class="b">
+      <a class="shot" href="deepseek/" aria-label="Open the DeepSeek page"><img data-m="deepseek" src="assets/deepseek-hero.webp" width="1440" height="900" alt="Morse &amp; Mantle landing page by DeepSeek Flash v4.1"></a>
+      <figcaption><h3 class="key">DeepSeek Flash v4.1 (1214), max effort</h3>
+      <p>Morse &amp; Mantle, a salvage syndicate. You steer a submarine through a trench, collect cargo and dodge mines.</p>
+      <a class="open" href="deepseek/">Play The Narrows</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="n">
+  <h2 id="n">What it took</h2>
+  <div class="legend"><span class="key a">Claude Opus 5.6 (low)</span><span class="key b">DeepSeek Flash v4.1 (max)</span></div>
+  <dl>
+    <div class="metric"><dt>Time<small>Prompt to finished file</small></dt><dd><div class="bar a"><i style="--w:39.2%"></i><b>14m 8s</b></div><div class="bar b"><i style="--w:100%"></i><b>36m 1s</b></div></dd></div>
+    <div class="metric"><dt>Cost<small>Claude calculated at API list price, DeepSeek as reported by opencode</small></dt><dd><div class="bar a"><i style="--w:100%"></i><b>$2.20</b></div><div class="bar b"><i style="--w:13.5%"></i><b>$0.30</b></div></dd></div>
+    <div class="metric"><dt>Tokens written<small>Output, including reasoning</small></dt><dd><div class="bar a"><i style="--w:17.2%"></i><b>52,282</b></div><div class="bar b"><i style="--w:100%"></i><b>303,354</b></div></dd></div>
+    <div class="metric"><dt>Final context size<small>The token count each tool shows at the end</small></dt><dd><div class="bar a"><i style="--w:33.9%"></i><b>125,791</b></div><div class="bar b"><i style="--w:100%"></i><b>370,602</b></div></dd></div>
+    <div class="metric"><dt>Model requests<small>Round trips in the agent loop</small></dt><dd><div class="bar a"><i style="--w:7.3%"></i><b>9</b></div><div class="bar b"><i style="--w:100%"></i><b>124</b></div></dd></div>
+    <div class="metric"><dt>File size<small>796 lines and 3,321 lines</small></dt><dd><div class="bar a"><i style="--w:29.4%"></i><b>57.6 KB</b></div><div class="bar b"><i style="--w:100%"></i><b>195.9 KB</b></div></dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="c">
+  <h2 id="c">Where the money went</h2>
+  <p>DeepSeek processed 34.7 million tokens in total, against 0.9 million for Claude. Nearly all of them were cached context, re-read on each of its 124 requests.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Token breakdown"><table>
+    <thead><tr><th>Tokens</th><th class="key a">Claude</th><th>Claude cost</th><th class="key b">DeepSeek</th></tr></thead>
+    <tbody>
+    <tr><th>Uncached input</th><td>18</td><td>$0.00</td><td>73,802</td></tr>
+    <tr><th>Cache write (1 hour)</th><td>125,174</td><td>$1.00</td><td>0</td></tr>
+    <tr><th>Cache read</th><td>769,175</td><td>$0.15</td><td>34,337,920</td></tr>
+    <tr><th>Output</th><td>52,282</td><td>$1.05</td><td>303,354</td></tr>
+    <tr><th>Total</th><td>946,649</td><td>$2.20</td><td>34,715,076 ($0.296)</td></tr>
+    </tbody></table></div>
+  <p class="mute" style="margin-top:14px">Opus 5.6 list price per million tokens: $4 input, $8 one-hour cache write, $0.20 cache read, $20 output. <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>, checked 30 December 2026.</p>
+</section>
+
+<section aria-labelledby="k">
+  <h2 id="k">Does it work?</h2>
+  <p>A script opened both files in headless Chrome and played each game with random input until it ended. Both passed every check:</p>
+  <ul><li>No console errors</li><li>No sideways scrolling at 1440, 768 or 390 pixels wide</li><li>The game starts, scores, ends and restarts</li><li>The high score is saved</li><li>Nothing loaded from outside except Google Fonts, which the prompt allowed</li></ul>
+</section>
+
+<section aria-labelledby="l">
+  <h2 id="l">Read this before quoting it</h2>
+  <ul>
+    <li>This is one run per model on one prompt. Another run could land differently.</li>
+    <li>Effort settings were not matched: Claude ran on low and DeepSeek on max.</li>
+    <li>The tools were not matched either. Claude ran in Claude Code and DeepSeek in opencode.</li>
+    <li>There is no design score. Claude wrote this page, so it leaves that judgement to you.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="p">
+  <h2 id="p">The prompt</h2>
+  <p>Sent exactly as shown, including the second prompt pasted into the middle of the first.</p>
+  <details><summary>Show the full prompt</summary><pre tabindex="0">You are a world-class creative director, frontend architect, and indie game designer. Build a complete, award-worthy (Awwwards/FWA-caliber) interactive landing page with a fully playable, tightly engineered mini-game seamlessly embedded directly inside the experience.
+
+STRICT EXECUTION RULES:
+- Do NOT ask me any clarifying questions, offer options, or include conversational preamble/postscript. Make every creative and technical decision autonomously and execute immediately.
+- Deliver the entire experience in ONE self-contained, production-ready `index.html` file (all HTML, CSS, and vanilla JavaScript inline).
+- Zero external assets, images, audio files, or broken CDN links. All visuals, textures, SVG/Canvas art, and procedural sound effects (via Web Audio API) must be generated natively in code. You may use Google Fonts if desired, with refined system font fallbacks.
+- The code must run cleanly with zero console errors when opened directly in a modern browser.
+
+BRAND &amp; CREATIVE CONCEPT (AUTONOMOUS):
+Invent an unforgettable, wildly original fictional brand, studio, or product concept—do NOT use generic clichés (avoid &quot;Neon Synthwave Crypto AI&quot; or boring SaaS templates). Give it a distinct personality, witty micro-copy, and a cohesive visual identity (Here is a high-stakes, &quot;zero-clarification&quot; stress-test prompt designed to push the UI/UX design, creative direction, physics/game-loop logic, and code architecture of both models. 
+
+It forces them to make bold aesthetic choices, avoid generic &quot;AI slop&quot; templates, and deliver a complete, self-contained product without asking a single question.
+
+---
+
+### The Benchmark Prompt (Copy &amp; Paste)
+
+```text
+ROLE &amp; OBJECTIVE
+You are a Principal Creative Technologist and Award-Winning Frontend Architect. Your task is to design, architect, and code a complete, single-file, production-ready HTML/CSS/JS landing page for a fictional creative studio or futuristic product—AND seamlessly integrate a playable, tactile mini-game directly into the hero or core experience.
+
+ZERO-CLARIFICATION RULE
+Do NOT ask me any clarifying questions. Do NOT provide placeholders, TODOs, or truncated code. Make all creative, branding, copywriting, and technical decisions autonomously and commit to them 100%. Output the complete, runnable single-file code immediately.
+
+CONCEPT &amp; CREATIVE DIRECTION (NO GENERIC SLOP)
+- Invent an original, unforgettable brand identity (e.g., an avant-garde acoustic hardware lab, a deep-sea salvage syndicate, a brutalist orbital transit company, or a retro-analog synth manufacturer).
+- Strictly AVOID standard SaaS clichés: no purple-to-blue neon gradients, no generic glassmorphism cards on pure black backgrounds, no &quot;Unlock your potential&quot; / &quot;Revolutionize your workflow&quot; copy.
+- Choose a bold, cohesive visual system (e.g., Swiss Brutalist Typography, Neo-Retro CRT Terminal, Warm Tactile Paper &amp; Ink, or Industrial Hazard Amber). Use Google Fonts that elevate the aesthetic.
+- Write sharp, witty, atmospheric copy that sounds like a real human creative director wrote it.
+
+LANDING PAGE ARCHITECTURE
+1. **Dynamic Navigation:** Minimal, sticky, with sharp micro-interactions and a live status indicator (e.g., audio toggle, real-time coordinate/clock ticker, or theme switch).
+2. **Hero Section:** Editorial-grade typography, strong visual hierarchy, and an immediate hook that introduces the playable mini-game.
+3. **Interactive Feature / Lore Section:** Showcase 3–4 core pillars or specs using an unconventional layout (asymmetric grid, bento, or interactive tabs/scroll-reveals).
+4. **Interactive Showcase / Manifesto:** A visually distinct section that breaks the rhythm (e.g., kinetic typography marquee, interactive spec sheet, or dynamic data visualization).
+5. **Footer:** Brutalist or editorial footer with a working mock newsletter/access-key input that gives immediate interactive feedback.
+
+THE INTEGRATED MINI-GAME (HTML5 CANVAS OR SVG/DOM)
+- Build a genuinely fun, responsive, zero-dependency mini-game directly themed to the brand you invented (e.g., tuning a decaying radio frequency, dodging orbital debris, catching falling analog tape reels, routing power nodes under time pressure, or precision landing).
+- **Game Mechanics:** Must include a clear objective, escalating difficulty, real-time score/high-score (saved to `localStorage`), collision/input responsiveness, juicy visual feedback (screen shake, particles, hit-stop, or color flashes), and crisp start/game-over/instant-restart states.
+- **Audio (Optional Bonus):** Use the Web Audio API to synthesize subtle, non-annoying tactile sound effects (clicks, chimes, thrusters, errors) unlocked on first user interaction, with a mute toggle.
+- **Controls:** Support both mouse/pointer and keyboard inputs smoothly.
+
+TECHNICAL STANDARDS
+- Single self-contained `.html` file (HTML5, modern CSS with custom properties, Vanilla ES6+ JS).
+- Zero external frameworks or heavy libraries (Google Fonts and inline SVGs are allowed).
+- Fully responsive (desktop &amp; mobile friendly) with smooth 60fps `requestAnimationFrame` game loop and proper `devicePixelRatio` canvas scaling.
+- Clean, semantic markup and accessible contrast ratios.
+- Output ONLY a brief 3-sentence concept summary followed by the complete HTML code block.
+</pre></details>
+</section>
+
+<footer class="mute"><p>Run on 30 December 2026. <a href="https://github.com/mktawileh/ai-models-benchmarks">Source and raw numbers on GitHub</a></p></footer>
+</main>
+<script>
+const names={hero:'landing page',game:'game in play',mobile:'mobile view'},brand={claude:'Low & Daughters',deepseek:'Morse & Mantle'};
+const btns=document.querySelectorAll('[data-v]');
+btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('[data-m]').forEach(i=>{i.src=`assets/${i.dataset.m}-${b.dataset.v}.webp`;i.alt=`${brand[i.dataset.m]} ${names[b.dataset.v]}`});
+});
+</script>
+</body>
+</html>

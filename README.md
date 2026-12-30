@@ -1,0 +1,28 @@
+# AI models benchmarks
+
+The same prompt, given to different models, with the results published as they came out.
+
+**[View the comparison](https://mktawileh.github.io/ai-models-benchmarks/)**
+
+## Landing page with a playable game (30 December 2026)
+
+| | Claude Opus 5.6 | DeepSeek Flash v4.1 (1214) |
+|---|---|---|
+| Effort | low | max |
+| Tool | Claude Code | opencode |
+| Time | 14m 8s | 36m 1s |
+| Cost | $2.20 (calculated at API list price) | $0.30 (reported by opencode) |
+| Output tokens, including reasoning | 52,282 | 303,354 |
+| Final context size | 125,791 | 370,602 |
+| Model requests | 9 | 124 |
+| File size | 57.6 KB | 195.9 KB |
+| Result | [Play](https://mktawileh.github.io/ai-models-benchmarks/claude/) | [Play](https://mktawileh.github.io/ai-models-benchmarks/deepseek/) |
+
+This is one run per model, with different effort settings and different tools, so treat it as an example and not a ranking.
+
+## Files
+
+- `claude/index.html` and `deepseek/index.html`: the unedited model output
+- `prompt.txt`: the exact prompt
+- `results.json`: the raw numbers
+- `index.html`: the comparison page

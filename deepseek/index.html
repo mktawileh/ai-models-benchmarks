@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse &amp; Mantle — Pelagic Salvage &amp; Signal Recovery</title>
+<meta name="description" content="Morse &amp; Mantle is a six-person salvage syndicate. The sea keeps what it kills; we file appeals. Play The Narrows, our playable salvage run.">
+<meta name="theme-color" content="#09191B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2309191B'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='%23EFE8D8' stroke-opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23FF4B1F'/%3E%3Cpath d='M4 26c5.3-4 10.7-4 16 0s10.7 4 16 0' fill='none' stroke='%23FF4B1F' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MORSE & MANTLE — tokens, reset, base
+   ============================================================ */
+:root{
+  --paper:#EFE8D8;
+  --paper-2:#E5DCC8;
+  --paper-3:#D3C7AD;
+  --ink:#09191B;
+  --ink-2:#0F272B;
+  --brine:#11423F;
+  --kelp:#1B5B52;
+  --brass:#D7A144;
+  --brass-deep:#A8752A;
+  --flare:#FF4B1F;
+  --flare-deep:#B23A14;
+  --cream:#F3ECDC;
+  --foam:#A8CEC0;
+  --muted-dark:#A7BDB5;
+  --muted-light:#4E5F5B;
+  --line-dark:rgba(243,236,220,.16);
+  --line-light:rgba(9,25,27,.16);
+  --font-display:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"DM Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --wrap:1400px;
+  --pad:clamp(18px,3.4vw,48px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.075'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--paper-2)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-sans);font-size:16px;line-height:1.55;font-weight:400;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+::selection{background:var(--flare);color:var(--ink)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--paper-2)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper-2)}
+h1,h2,h3,h4,p,figure,dl,dd,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img,svg,canvas{display:block;max-width:100%}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--flare-deep);outline-offset:3px}
+.articles :focus-visible,.footer :focus-visible{outline-color:var(--paper)}
+.footer :focus-visible{outline-color:var(--ink)}
+.sr-only{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:14px;top:-80px;z-index:9500;background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:13px 18px;transition:top .2s}
+.skip:focus{top:14px}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+.italic{font-style:italic}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:.69rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-light)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.65;flex:none}
+.eyebrow--dark{color:var(--muted-dark)}
+.eyebrow--dark::before{background:var(--flare);opacity:1}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-light)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--flare);box-shadow:0 0 0 3px rgba(255,75,31,.16);animation:recPulse 1.8s ease-in-out infinite}
+kbd{font-family:var(--font-mono);font-size:.92em;font-weight:400;letter-spacing:.04em;border:1px solid currentColor;padding:2px 6px;border-radius:2px;line-height:1.1;white-space:nowrap;display:inline-block}
+@keyframes recPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.for-coarse{display:none}
+@media (hover:none),(pointer:coarse){.for-fine{display:none}.for-coarse{display:inline}}
+
+/* reveal on scroll */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ============================================================
+   buttons, scroll line, nav
+   ============================================================ */
+.scroll-line{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--flare);transform:scaleX(0);transform-origin:0 50%;z-index:800;pointer-events:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;min-height:48px;padding:0 1.25rem;
+  font-family:var(--font-mono);font-size:.7rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--ink);color:var(--ink);background:transparent;position:relative;
+  transition:background .28s var(--ease),color .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease),border-color .28s var(--ease);
+  white-space:nowrap;
+}
+.btn span[aria-hidden]{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover span[aria-hidden]{transform:translateX(4px)}
+.btn--solid{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:4px 4px 0 var(--flare)}
+.btn--solid:hover{background:var(--flare-deep);border-color:var(--flare-deep);color:var(--cream);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--paper)}
+.btn--ghost:hover span[aria-hidden]{transform:translateY(3px)}
+.btn:active{transform:translate(1px,1px)}
+.btn kbd{opacity:.7;padding:1px 5px;font-size:.86em}
+
+.nav{position:sticky;top:0;z-index:700;background:var(--paper);border-bottom:1px solid var(--line-light);transition:box-shadow .3s}
+.nav.is-scrolled{box-shadow:0 8px 26px -22px rgba(9,25,27,.65)}
+.nav__inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:none}
+.brand__mark{width:36px;height:36px;flex:none;transition:transform .6s var(--ease)}
+.brand:hover .brand__mark{transform:rotate(-10deg)}
+.brand__mark .m-bg{fill:var(--ink)}
+.brand__mark .m-ring{fill:none;stroke:var(--paper);stroke-opacity:.55}
+.brand__mark .m-ring2{fill:none;stroke:var(--paper);stroke-opacity:.85}
+.brand__mark .m-dot{fill:var(--flare)}
+.brand__mark .m-wave{fill:none;stroke:var(--flare);stroke-width:1.9;stroke-linecap:round}
+.brand__text{display:flex;flex-direction:column;line-height:1}
+.brand__text strong{font-family:var(--font-display);font-weight:400;font-size:1.42rem;letter-spacing:.005em;white-space:nowrap}
+.brand__text strong i{font-style:italic;color:var(--flare-deep)}
+.brand__text small{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.15em;color:var(--muted-light);margin-top:5px;white-space:nowrap}
+.nav__links{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px)}
+.nav__link{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;position:relative;display:inline-flex;gap:8px;align-items:baseline;transition:color .25s;white-space:nowrap}
+.nav__link span{font-size:.58rem;color:var(--muted-light);transition:color .25s}
+.nav__link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav__link:hover::after,.nav__link.is-active::after{transform:scaleX(1)}
+.nav__link.is-active{color:var(--ink)}
+.nav__link.is-active span{color:var(--flare-deep)}
+.nav__tools{display:flex;align-items:center;gap:18px;flex:none}
+.nav__clock{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.08em;color:var(--muted-light);white-space:nowrap}
+.nav__clock i{width:6px;height:6px;border-radius:50%;background:var(--kelp);animation:recPulse 1.8s ease-in-out infinite}
+.nav__clock b{color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.sound{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px;border:1px solid var(--ink);font-family:var(--font-mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
+.sound:hover{background:var(--ink);color:var(--paper)}
+.sound__bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;width:15px;flex:none}
+.sound__bars i{display:block;width:2px;background:var(--flare);transform-origin:50% 100%;animation:eq .8s ease-in-out infinite alternate}
+.sound__bars i:nth-child(1){height:5px;animation-delay:-.1s}
+.sound__bars i:nth-child(2){height:11px;animation-delay:-.5s}
+.sound__bars i:nth-child(3){height:7px;animation-delay:-.3s}
+.sound__bars i:nth-child(4){height:10px;animation-delay:-.7s}
+.sound.is-muted .sound__bars i{animation:none;height:2px;opacity:.55;background:currentColor}
+.sound.is-muted:hover .sound__bars i{background:var(--paper)}
+@keyframes eq{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+
+/* ============================================================
+   hero
+   ============================================================ */
+.hero{position:relative;overflow:clip;padding-top:clamp(18px,2.4vw,32px);padding-bottom:clamp(64px,8vw,120px);background-color:var(--paper);background-image:var(--grain),radial-gradient(1100px 620px at 82% -8%,#F7F1E4 0%,rgba(247,241,228,0) 68%);background-repeat:repeat,no-repeat;background-size:240px 240px,auto}
+.hero__bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero__orb{position:absolute;right:-15vw;top:-24vw;width:64vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(9,25,27,.13);background:repeating-radial-gradient(circle at 50% 50%,transparent 0 76px,rgba(9,25,27,.05) 76px 77px)}
+.hero__orb::before{content:"";position:absolute;left:12%;top:58%;width:10px;height:10px;border-radius:50%;background:var(--flare);box-shadow:0 0 0 7px rgba(255,75,31,.15),0 0 0 18px rgba(255,75,31,.07),0 0 0 34px rgba(255,75,31,.035)}
+.hero__orb::after{content:"";position:absolute;inset:26%;border-radius:50%;border:1px dashed rgba(9,25,27,.12)}
+.hero__contours{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);opacity:.18}
+.hero .wrap{position:relative;z-index:1}
+.hero__strip{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-light)}
+.hero__strip span{white-space:nowrap}
+.hero__strip-mid{color:var(--ink)}
+.hide-sm{display:inline}
+.hero__mast{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);gap:clamp(24px,4vw,68px);align-items:end;padding-top:clamp(26px,3.4vw,48px)}
+.hero__title{font-family:var(--font-display);font-weight:400;font-size:clamp(3.35rem,8.5vw,8.2rem);line-height:.83;letter-spacing:-.028em;margin-left:-.025em;position:relative;z-index:2}
+.hero__title .l1,.hero__title .l2{display:block;animation:heroIn 1s var(--ease) both}
+.hero__title .l1:nth-child(1){animation-delay:.05s}
+.hero__title .l1:nth-child(2){animation-delay:.14s}
+.hero__title .l2{animation-delay:.25s;margin-top:.035em;color:var(--flare-deep);white-space:nowrap}
+.hero__title .l2 em{font-style:italic;position:relative;display:inline-block}
+.hero__title .l2 em::after{content:"";position:absolute;left:2%;right:-1%;bottom:-.015em;height:.05em;background:var(--flare);opacity:.9;transform:skewX(-18deg)}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.hero__aside{padding-bottom:.4em;animation:heroIn 1s var(--ease) .38s both}
+.hero__lede{font-size:clamp(.95rem,1.08vw,1.04rem);line-height:1.62;color:var(--ink);max-width:39ch}
+.hero__lede strong{font-weight:700}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero__fine{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.04em;color:var(--muted-light);margin-top:16px;line-height:1.55}
+.hero__game{margin-top:clamp(34px,4vw,54px);scroll-margin-top:92px}
+.game-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:20px;padding-right:118px}
+.game-head__title{font-family:var(--font-display);font-weight:400;font-size:clamp(2.25rem,3.8vw,3.9rem);line-height:.9;letter-spacing:-.02em;margin-top:10px}
+.game-head__title em{font-style:italic;color:var(--flare-deep)}
+.game-head__blurb{max-width:38ch;font-size:.9rem;line-height:1.55;color:var(--muted-light);padding-bottom:.35em}
+.game-head__blurb span{display:block;color:var(--ink);font-weight:600;margin-top:3px}
+
+.console-wrap{position:relative}
+.seal{position:absolute;top:-108px;right:-6px;width:112px;height:112px;z-index:6;pointer-events:none;transform:rotate(9deg);filter:drop-shadow(3px 4px 0 rgba(9,25,27,.2))}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal__rotor{animation:spin 28s linear infinite;transform-origin:60px 60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.console{border:1px solid var(--ink);background:var(--ink);box-shadow:12px 12px 0 var(--ink);position:relative}
+.console__bar{display:flex;align-items:stretch;justify-content:space-between;gap:0 18px;padding:0 18px;min-height:58px;background:var(--ink);color:var(--paper)}
+.console__id{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.1em;white-space:nowrap;padding:10px 0}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--flare);box-shadow:0 0 0 3px rgba(255,75,31,.2);animation:recPulse 1.8s ease-in-out infinite;flex:none}
+.console__sep{opacity:.4}
+.console__zone{color:#FF8C63}
+.hud{display:flex;align-items:stretch;margin-left:auto}
+.hud__cell{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:9px 18px;border-left:1px solid var(--line-dark);min-width:88px}
+.hud__label{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.15em;color:var(--muted-dark);line-height:1;text-transform:uppercase}
+.hud__val{font-family:var(--font-mono);font-weight:500;font-size:1.03rem;line-height:1.1;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud__cell--combo .hud__val{color:var(--brass);transition:color .2s}
+.hud__cell--combo.is-hot .hud__val{color:#FF8C63}
+.combo-timer{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(243,236,220,.1);overflow:hidden}
+.combo-timer i{display:block;height:100%;background:var(--flare);transform-origin:0 50%;transform:scaleX(0)}
+.hud__pips{display:inline-flex;align-items:center;gap:8px;height:1.14rem;padding-left:1px}
+.hud__pips i{width:9px;height:9px;background:var(--brass);transform:rotate(45deg);transition:background .25s,border-color .25s,transform .25s;border:1px solid var(--brass)}
+.hud__pips i.is-lost{background:transparent;border-color:rgba(243,236,220,.32)}
+.hud__pips.is-critical i:not(.is-lost){background:var(--flare);border-color:var(--flare);animation:recPulse .7s ease-in-out infinite}
+
+.stage{position:relative;overflow:hidden;background:#06171B;aspect-ratio:1280/590;isolation:isolate}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(243,236,220,.03) 0 1px,transparent 1px 3px);mix-blend-mode:overlay;opacity:.65}
+#game{width:100%;height:100%;display:block;outline:none;touch-action:pan-y;cursor:default}
+.stage[data-state="playing"] #game{touch-action:none;cursor:none}
+.stage[data-state="playing"] #game:focus-visible{outline:2px solid var(--flare);outline-offset:-4px}
+.stage[data-state="paused"] #game,.stage[data-state="over"] #game{cursor:default}
+.pause-btn{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(243,236,220,.5);background:rgba(6,22,26,.72);color:var(--paper);transition:opacity .25s,background .25s,transform .25s;opacity:0;pointer-events:none;transform:translateY(-4px)}
+.pause-btn i{display:block;width:3px;height:12px;background:currentColor}
+.pause-btn:hover{background:var(--ink);border-color:var(--paper)}
+.stage[data-state="playing"] .pause-btn{opacity:1;pointer-events:auto;transform:none}
+.pulse{position:absolute;right:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);z-index:4;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.stage[data-state="playing"] .pulse{opacity:1;pointer-events:auto;transform:none}
+.pulse__btn{
+  --charge:0;position:relative;width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  color:var(--paper);background:radial-gradient(circle at 50% 40%,rgba(20,54,58,.96),rgba(5,20,24,.96));
+  border:1px solid rgba(243,236,220,.28);font-family:var(--font-mono);letter-spacing:.12em;font-size:.62rem;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .18s var(--ease),box-shadow .2s,border-color .2s;user-select:none;-webkit-user-select:none;
+}
+.pulse__btn::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(var(--flare) calc(var(--charge)*1%),rgba(243,236,220,.16) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+  transition:opacity .2s;
+}
+.pulse__btn kbd{border:0;padding:0;font-size:.5rem;opacity:.6;letter-spacing:.08em}
+.pulse__btn:disabled{cursor:default}
+.pulse__btn.is-ready{border-color:rgba(255,75,31,.65);box-shadow:0 0 0 1px rgba(255,75,31,.18),0 0 24px rgba(255,75,31,.28),0 6px 20px rgba(0,0,0,.35);color:#FFE7D9}
+.pulse__btn.is-ready .pulse__label{color:var(--paper)}
+.pulse__btn.is-ready::before{background:conic-gradient(var(--flare) 100%,var(--flare) 0)}
+.pulse__btn.is-ready:not(:disabled):hover{transform:scale(1.06)}
+.pulse__btn.is-ready:not(:disabled):active{transform:scale(.95)}
+.pulse__btn.is-ready .pulse__label{animation:pingGlow 1.6s ease-in-out infinite}
+@keyframes pingGlow{0%,100%{opacity:.75}50%{opacity:1}}
+.pulse__label{font-weight:500;line-height:1;position:relative;z-index:1}
+.pulse__btn.is-firing{animation:pingFire .45s var(--ease)}
+@keyframes pingFire{0%{transform:scale(.9)}45%{transform:scale(1.14);box-shadow:0 0 0 10px rgba(255,75,31,.18)}100%{transform:scale(1)}}
+.pulse__btn.is-denied{animation:deny .3s linear}
+@keyframes deny{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.zone-banner{position:absolute;left:50%;top:clamp(12px,2.4vw,24px);z-index:3;transform:translate(-50%,-14px);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 20px 10px;background:rgba(5,18,22,.86);border:1px solid rgba(243,236,220,.24);text-align:center;transition:opacity .45s var(--ease),transform .45s var(--ease);max-width:calc(100% - 120px)}
+.zone-banner.is-show{opacity:1;transform:translate(-50%,0)}
+.zone-banner span{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.18em;color:var(--brass)}
+.zone-banner strong{font-family:var(--font-display);font-weight:400;font-size:clamp(1.15rem,2vw,1.65rem);line-height:1;color:var(--paper);white-space:nowrap}
+
+.screen{position:absolute;inset:0;z-index:5;display:flex;align-items:center;padding:clamp(14px,3vw,38px);background:linear-gradient(90deg,rgba(3,11,14,.86) 0%,rgba(3,11,14,.64) 46%,rgba(3,11,14,.12) 100%);overflow-y:auto;overscroll-behavior:contain}
+.screen--pause,.screen--over{background:rgba(3,11,14,.72);justify-content:center}
+.screen__card{width:min(540px,100%);background:rgba(7,23,27,.94);border:1px solid rgba(243,236,220,.22);box-shadow:10px 10px 0 rgba(0,0,0,.28);padding:clamp(18px,2.7vw,34px);color:var(--paper);margin-block:auto;animation:cardIn .55s var(--ease) both}
+.screen__card--small{width:min(470px,100%)}
+.screen__card--over{width:min(590px,100%)}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.screen__kicker{display:block;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.17em;color:#FF9A76;text-transform:uppercase;margin-bottom:10px}
+.screen__card h3{font-family:var(--font-display);font-weight:400;font-size:clamp(1.75rem,3.05vw,2.85rem);line-height:.93;letter-spacing:-.015em;color:var(--cream)}
+.screen__card h3 em{color:#FF8A62;font-style:italic}
+.screen__copy{font-size:clamp(.82rem,.95vw,.94rem);line-height:1.52;color:#C5D7D0;margin-top:10px;max-width:48ch}
+.screen__copy strong{color:var(--paper);font-weight:600}
+.brief{display:grid;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line-dark)}
+.brief li{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:#B9CEC6}
+.brief__ico{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--flare);font-size:.9rem;line-height:1;margin-top:1px}
+.brief b{font-family:var(--font-mono);font-weight:500;font-size:.62rem;letter-spacing:.12em;color:var(--paper);margin-right:6px}
+.screen__rules-mobile{display:none;font-family:var(--font-mono);font-size:.62rem;letter-spacing:.03em;line-height:1.55;color:#FFD9C9;margin-top:10px}
+.screen__actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:18px}
+.screen .btn--flare{background:var(--flare);border-color:var(--flare);color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.4);min-height:46px;font-weight:500}
+.screen .btn--flare:hover{background:var(--paper);border-color:var(--paper);color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.screen :focus-visible{outline-color:var(--cream)}
+.screen__best{font-family:var(--font-mono);font-size:.59rem;letter-spacing:.11em;color:var(--muted-dark);white-space:nowrap}
+.screen__best b{color:var(--paper);font-weight:500;margin-left:5px;font-size:.78rem;letter-spacing:.05em}
+.screen__foot{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.04em;line-height:1.55;color:#8EA8A0;margin-top:13px}
+.newbest{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.07em;color:#FFC6AD;text-transform:uppercase;line-height:1.4}
+.newbest::before{content:"";width:7px;height:7px;background:var(--flare);transform:rotate(45deg);flex:none}
+.result{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
+.result div{padding:11px 12px 12px;border-left:1px solid var(--line-dark);display:flex;flex-direction:column;gap:4px;min-width:0}
+.result div:first-child{border-left:0;padding-left:0}
+.result span{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.14em;color:var(--muted-dark);text-transform:uppercase}
+.result b{font-family:var(--font-mono);font-weight:500;font-size:clamp(.82rem,1.3vw,1.05rem);color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.result div:first-child b{color:#FF9B75}
+
+.console__foot{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding:12px 18px;background:var(--paper-2);color:var(--ink);font-family:var(--font-mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--ink)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:7px 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend kbd{font-size:.9em;border-color:var(--ink);opacity:.85;padding:1px 5px}
+.legend--touch{display:none}
+@media (hover:none),(pointer:coarse){.legend--desktop{display:none}.legend--touch{display:flex}}
+.console__best{white-space:nowrap;color:var(--muted-light);margin-left:auto}
+.console__best b{color:var(--ink);font-weight:500;font-size:.76rem;letter-spacing:.04em;margin:0 2px}
+.console__best .sep{opacity:.45}
+
+/* ============================================================
+   kinetic marquee
+   ============================================================ */
+.kinetic{position:relative;overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--ink)}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee__track{display:flex;width:max-content;will-change:transform;animation:marquee 34s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;align-items:center;flex:none}
+.marquee--flare{background:var(--flare);color:var(--ink);border-bottom:1px solid var(--ink)}
+.marquee--flare .marquee__group{font-family:var(--font-display);font-size:clamp(2rem,4.1vw,4.25rem);line-height:1;letter-spacing:-.015em;padding:clamp(11px,1.5vw,20px) 0}
+.marquee--flare em{font-style:italic}
+.marquee--flare i{font-style:normal;font-family:var(--font-sans);font-size:.46em;margin:0 .42em;transform:translateY(-.12em);display:inline-block}
+.marquee--ink{background:var(--ink);color:var(--paper)}
+.marquee--ink .marquee__group{font-family:var(--font-mono);font-size:clamp(.62rem,.82vw,.76rem);letter-spacing:.19em;text-transform:uppercase;padding:13px 0;color:var(--muted-dark)}
+.marquee--ink b{font-weight:400;color:#FF9A76}
+.marquee--ink i{font-style:normal;color:var(--brass);margin:0 1.15em;font-size:1.2em}
+.marquee--ink .marquee__track{animation:marqueeRev 44s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* ============================================================
+   craft / tabs
+   ============================================================ */
+.craft{position:relative;padding:clamp(76px,9.5vw,140px) 0 clamp(76px,9vw,132px);overflow:clip;background-color:var(--paper);background-image:var(--grain);background-size:240px 240px}
+.craft::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-light)}
+.section-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.55fr);gap:24px clamp(28px,6vw,90px);align-items:end;margin-bottom:clamp(34px,5vw,64px)}
+.section-head__title{font-family:var(--font-display);font-weight:400;font-size:clamp(2.9rem,6vw,6.15rem);line-height:.86;letter-spacing:-.025em;margin-top:18px}
+.section-head__title em{font-style:italic;color:var(--flare-deep)}
+.section-head__copy{color:var(--muted-light);font-size:.97rem;line-height:1.65;max-width:42ch;padding-bottom:.45em}
+.section-head__copy strong{color:var(--ink);font-weight:600}
+.craft__grid{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.62fr);gap:clamp(18px,2.8vw,42px);align-items:start}
+.tabs{border-top:1px solid var(--ink);display:flex;flex-direction:column}
+.tab{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:start;gap:8px;width:100%;text-align:left;padding:21px 12px 21px 6px;border-bottom:1px solid var(--line-light);color:var(--ink);background:transparent;transition:background .32s var(--ease),color .32s var(--ease),padding .32s var(--ease),border-color .32s var(--ease)}
+.tab__num{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted-light);padding-top:.5em;transition:color .3s}
+.tab__name{display:block;font-family:var(--font-display);font-size:clamp(1.95rem,2.85vw,2.9rem);line-height:.94;letter-spacing:-.012em}
+.tab__sub{display:block;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-light);margin-top:8px;transition:color .3s;line-height:1.5}
+.tab__arrow{font-family:var(--font-mono);font-size:1.05rem;line-height:1;align-self:center;opacity:0;transform:translateX(-8px);transition:opacity .3s var(--ease),transform .35s var(--ease);color:var(--flare)}
+.tab:hover,.tab:focus-visible{background:var(--ink);color:var(--paper);padding-left:14px;padding-right:10px;border-bottom-color:var(--ink)}
+.tab:hover .tab__num,.tab:focus-visible .tab__num{color:#FF9A76}
+.tab:hover .tab__sub,.tab:focus-visible .tab__sub{color:var(--muted-dark)}
+.tab:hover .tab__arrow,.tab:focus-visible .tab__arrow{opacity:1;transform:none}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);padding-left:14px;padding-right:10px;border-bottom-color:var(--ink)}
+.tab[aria-selected="true"] .tab__num{color:#FF9A76}
+.tab[aria-selected="true"] .tab__sub{color:var(--muted-dark)}
+.tab[aria-selected="true"] .tab__arrow{opacity:1;transform:none}
+.tabs__foot{margin-top:18px;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.07em;line-height:1.7;text-transform:uppercase;color:var(--muted-light);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs__foot span:last-child{color:var(--flare-deep)}
+.plate{position:relative;background:var(--ink);color:var(--paper);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden;min-height:560px}
+.plate::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(243,236,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(243,236,220,.045) 1px,transparent 1px);background-size:46px 46px;z-index:0}
+.plate::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--flare) 0 22%,var(--brass) 22% 34%,transparent 34%);z-index:2}
+.panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:560px}
+.panel[hidden]{display:none}
+.panel.is-active{animation:panelIn .6s var(--ease) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel__copy{padding:clamp(22px,3vw,42px) clamp(20px,3vw,40px) clamp(24px,3.2vw,44px);display:flex;flex-direction:column;min-width:0}
+.panel__meta{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-dark);font-family:var(--font-mono);font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-dark);line-height:1.5}
+.panel__meta span:last-child{text-align:right}
+.panel__kicker{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#FF9A76;margin-top:22px;display:block}
+.panel h3{font-family:var(--font-display);font-weight:400;font-size:clamp(2.05rem,3.55vw,3.65rem);line-height:.93;letter-spacing:-.018em;color:var(--cream);margin-top:10px}
+.panel h3 em{font-style:italic;color:var(--brass)}
+.panel__body{color:#C6D7D0;font-size:clamp(.86rem,.96vw,.95rem);line-height:1.64;margin-top:14px;max-width:46ch}
+.panel__body strong{color:var(--paper);font-weight:600}
+.specs{margin-top:20px;border-top:1px solid var(--line-dark)}
+.specs div{display:grid;grid-template-columns:minmax(120px,.82fr) minmax(0,1.18fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line-dark);align-items:baseline}
+.specs dt{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted-dark);line-height:1.5}
+.specs dd{font-size:.77rem;line-height:1.45;color:var(--paper);text-align:right}
+.panel__note{margin-top:auto;padding-top:18px;font-family:var(--font-display);font-style:italic;font-size:clamp(1.02rem,1.3vw,1.24rem);line-height:1.32;color:var(--brass);border-left:2px solid var(--flare);padding-left:14px}
+.panel__art{position:relative;border-left:1px solid var(--line-dark);display:flex;align-items:center;justify-content:center;padding:clamp(10px,1.5vw,20px);min-width:0;background:radial-gradient(80% 70% at 55% 46%,rgba(27,91,82,.34),rgba(9,25,27,0) 72%)}
+.panel__art svg{width:100%;height:auto;max-height:480px;overflow:visible}
+.panel__stamp{position:absolute;right:14px;bottom:12px;font-family:var(--font-mono);font-size:.52rem;letter-spacing:.14em;color:var(--muted-dark);border:1px solid var(--line-dark);padding:4px 7px;background:rgba(9,25,27,.55)}
+.art text{user-select:none}
+.art--sonar .sonar-ring{transform-box:view-box;transform-origin:104px 206px;animation:sonarRing 4.2s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.art--sonar .r2{animation-delay:1.4s}
+.art--sonar .r3{animation-delay:2.8s}
+@keyframes sonarRing{0%{transform:scale(.13);opacity:.9}65%{opacity:.34}100%{transform:scale(1.04);opacity:0}}
+.art--sonar .dash-move{animation:dashMove 1.7s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-18}}
+.art--sub .sub-bob{animation:subBob 5.6s ease-in-out infinite}
+@keyframes subBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.5deg)}}
+.art--sub .prop{transform-box:fill-box;transform-origin:center;animation:propSpin 1.5s linear infinite}
+@keyframes propSpin{to{transform:rotate(360deg)}}
+.art--sub .bub{transform-box:fill-box;animation:bubbleUp 3.8s ease-out infinite}
+.art--sub .b2{animation-delay:1.1s}.art--sub .b3{animation-delay:2.2s}
+@keyframes bubbleUp{0%{transform:translate(0,0);opacity:.85}100%{transform:translate(-15px,-34px);opacity:0}}
+.art--claim .stamp{transform-box:fill-box;transform-origin:center;animation:stampIn .62s cubic-bezier(.2,1.5,.4,1) both .2s}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.85) rotate(8deg)}65%{opacity:1;transform:scale(.94) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.art--claim .paper-sway{animation:paperSway 7s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes paperSway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-6px)}}
+.art--after .bell-swing{transform-box:fill-box;transform-origin:50% 0%;animation:bellSwing 4.8s ease-in-out infinite}
+@keyframes bellSwing{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.art--after .bell-wave{animation:waveFlash 2.4s ease-in-out infinite}
+@keyframes waveFlash{0%,100%{opacity:.25}50%{opacity:.95}}
+.art--after .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flameFlick 1.1s ease-in-out infinite alternate}
+@keyframes flameFlick{0%{transform:scaleY(.9) scaleX(1.04)}100%{transform:scaleY(1.1) scaleX(.94)}}
+
+/* ============================================================
+   articles / manifesto + register
+   ============================================================ */
+.articles{position:relative;background-color:var(--ink);background-image:var(--grain);background-size:240px 240px;color:var(--paper);overflow:clip;padding:clamp(78px,9.5vw,142px) 0 clamp(58px,6vw,92px)}
+.articles__bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--paper);opacity:.085}
+.articles__glow{position:absolute;right:-16vw;top:-20vw;width:60vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(27,91,82,.5) 0%,rgba(27,91,82,0) 68%);pointer-events:none}
+.articles .wrap{position:relative;z-index:1}
+.articles__head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.5fr);gap:22px clamp(28px,6vw,80px);align-items:end}
+.articles__title{font-family:var(--font-display);font-weight:400;font-size:clamp(3.1rem,7vw,7.35rem);line-height:.84;letter-spacing:-.027em;margin-top:20px;color:var(--cream)}
+.articles__title em{font-style:italic;color:var(--flare)}
+.articles__lede{color:var(--muted-dark);font-size:.95rem;line-height:1.68;max-width:35ch;padding-bottom:.5em}
+.articles__lede strong{color:var(--paper);font-weight:600}
+.articles__layout{display:grid;grid-template-columns:minmax(0,1fr) 154px;gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(38px,5vw,70px)}
+.rules{border-top:1px solid var(--line-dark)}
+.rule{display:grid;grid-template-columns:clamp(36px,4vw,58px) minmax(0,1fr);gap:clamp(8px,1.4vw,18px);padding:clamp(20px,2.6vw,32px) 0;border-bottom:1px solid var(--line-dark);position:relative;cursor:default}
+.rule__num{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;color:var(--flare);padding-top:.65em}
+.rule__text{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,3.35vw,3.45rem);line-height:1.03;letter-spacing:-.012em;color:var(--paper);transition:transform .45s var(--ease),color .35s;max-width:24ch}
+.rule__text em{font-style:italic;color:var(--brass);transition:color .35s;padding-left:.06em}
+.rule__note{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.05em;line-height:1.6;text-transform:uppercase;color:#8FA8A0;margin-top:11px;transition:color .35s,transform .45s var(--ease)}
+.rule__note::before{content:"↳ ";color:var(--flare)}
+.rule:hover .rule__text,.rule:focus-within .rule__text{transform:translateX(12px);color:var(--cream)}
+.rule:hover .rule__text em{color:var(--flare)}
+.rule:hover .rule__note{transform:translateX(12px);color:var(--brass)}
+.articles__sign{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-top:26px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-dark)}
+.articles__sign em{font-family:var(--font-display);font-size:1.12rem;letter-spacing:0;text-transform:none;color:var(--brass)}
+.sounding{position:sticky;top:116px;padding-top:8px}
+.sounding__label{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark);display:block;margin-bottom:14px}
+.sounding__track{position:relative;height:min(44vh,360px);width:1px;background:rgba(243,236,220,.2);margin-left:7px}
+.sounding__track::before,.sounding__track::after{content:"";position:absolute;left:-4px;width:9px;height:1px;background:rgba(243,236,220,.45)}
+.sounding__track::before{top:0}
+.sounding__track::after{bottom:0}
+.sounding__fill{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--flare);transform-origin:50% 0;transform:scaleY(0)}
+.sounding__marker{position:absolute;left:-4px;top:0;width:9px;height:9px;background:var(--brass);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 4px rgba(215,161,68,.14)}
+.sounding__meta{margin-top:16px;display:flex;flex-direction:column;gap:4px}
+.sounding__meta b{font-family:var(--font-mono);font-weight:500;font-size:1rem;letter-spacing:.02em;color:var(--paper);font-variant-numeric:tabular-nums}
+.sounding__meta span{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.13em;color:var(--muted-dark);text-transform:uppercase}
+.sounding__note{font-size:.72rem;line-height:1.55;color:#8FA8A0;margin-top:22px;max-width:17ch}
+
+.register{margin-top:clamp(72px,9vw,126px);padding-top:clamp(34px,4.5vw,56px);border-top:1px solid var(--line-dark);scroll-margin-top:92px}
+.register__head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(24px,3.2vw,40px)}
+.register__title{font-family:var(--font-display);font-weight:400;font-size:clamp(2.6rem,5.2vw,5.2rem);line-height:.88;letter-spacing:-.022em;color:var(--cream);margin-top:14px}
+.register__title em{font-style:italic;color:var(--brass)}
+.register__lede{max-width:35ch;font-size:.88rem;line-height:1.6;color:var(--muted-dark);padding-bottom:.3em}
+.ledger{border-top:1px solid rgba(243,236,220,.34)}
+.ledger__head,.ledger__row{display:grid;grid-template-columns:52px 82px minmax(0,1.65fr) 108px 140px 30px;gap:14px;align-items:center;text-align:left}
+.ledger__head{padding:11px 12px 11px 10px;font-family:var(--font-mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:#8FA8A0;border-bottom:1px solid var(--line-dark)}
+.ledger__head span:last-child{display:block}
+.ledger__item{border-bottom:1px solid var(--line-dark)}
+.ledger__row{width:100%;padding:18px 12px 18px 10px;color:var(--paper);border:0;background:transparent;transition:background .28s var(--ease),color .28s var(--ease),padding .28s var(--ease);position:relative}
+.ledger__no,.ledger__year,.ledger__depth{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.06em;color:#8FA8A0;transition:color .28s}
+.ledger__name{font-family:var(--font-display);font-size:clamp(1.3rem,2.05vw,1.85rem);line-height:1.08;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+.ledger__status{justify-self:start;font-family:var(--font-mono);font-size:.55rem;letter-spacing:.11em;text-transform:uppercase;padding:5px 9px 4px;border:1px solid rgba(243,236,220,.27);color:var(--paper);white-space:nowrap;transition:border-color .28s,color .28s,background .28s}
+.ledger__status--live{border-color:rgba(255,75,31,.6);color:#FF9A76}
+.ledger__plus{position:relative;width:16px;height:16px;justify-self:end;transition:transform .4s var(--ease)}
+.ledger__plus::before,.ledger__plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transition:background .28s}
+.ledger__plus::before{width:14px;height:1px;transform:translate(-50%,-50%)}
+.ledger__plus::after{width:1px;height:14px;transform:translate(-50%,-50%)}
+.ledger__row:hover,.ledger__row:focus-visible{background:var(--paper);color:var(--ink);padding-left:20px;padding-right:10px}
+.ledger__row:hover .ledger__no,.ledger__row:hover .ledger__year,.ledger__row:hover .ledger__depth,.ledger__row:focus-visible .ledger__no,.ledger__row:focus-visible .ledger__year,.ledger__row:focus-visible .ledger__depth{color:var(--muted-light)}
+.ledger__row:hover .ledger__status,.ledger__row:focus-visible .ledger__status{border-color:var(--ink);color:var(--ink)}
+.ledger__item.is-open .ledger__row{background:var(--brine);color:var(--paper);padding-left:20px}
+.ledger__item.is-open .ledger__row:hover{background:#164A47}
+.ledger__item.is-open .ledger__no,.ledger__item.is-open .ledger__year,.ledger__item.is-open .ledger__depth{color:#B8D0C7}
+.ledger__item.is-open .ledger__status{border-color:rgba(243,236,220,.4);color:var(--paper)}
+.ledger__item.is-open .ledger__plus{transform:rotate(45deg)}
+.ledger__detail{display:grid;grid-template-rows:0fr;background:var(--brine);color:#C9DBD4;transition:grid-template-rows .45s var(--ease)}
+.ledger__detail>div{overflow:hidden}
+.ledger__detail p{padding:2px 20px 24px;max-width:76ch;font-size:.9rem;line-height:1.66;margin-left:148px}
+.ledger__detail p strong{color:var(--paper);font-weight:600}
+.ledger__item.is-open .ledger__detail{grid-template-rows:1fr}
+.ledger__item.is-open .ledger__detail p{animation:detailIn .5s var(--ease) both}
+@keyframes detailIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   footer / manifest
+   ============================================================ */
+.footer{position:relative;background-color:var(--flare);background-image:var(--grain);background-size:240px 240px;color:var(--ink);overflow:clip}
+.footer__top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.82fr);gap:clamp(30px,6vw,92px);align-items:end;padding-top:clamp(58px,8vw,112px)}
+.footer__kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);margin-bottom:18px}
+.footer__kicker::before{content:"";width:28px;height:1px;background:var(--ink)}
+.footer__title{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,6.4vw,6.6rem);line-height:.85;letter-spacing:-.025em}
+.footer__title em{font-style:italic}
+.footer__sub{max-width:43ch;font-size:.96rem;line-height:1.62;margin-top:20px;color:var(--ink)}
+.manifest{border-top:2px solid var(--ink);padding-top:16px}
+.manifest__label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.manifest__label span:last-child{opacity:.88}
+.manifest__field{display:flex;align-items:stretch;border-bottom:2px solid var(--ink);transition:box-shadow .25s}
+.manifest__field:focus-within{box-shadow:0 4px 0 -2px var(--ink)}
+.manifest__input{flex:1;min-width:0;background:transparent;border:0;border-radius:0;padding:10px 4px 12px;font-family:var(--font-display);font-size:clamp(1.45rem,2.3vw,2.05rem);line-height:1.1;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.manifest__input::placeholder{color:rgba(9,25,27,.88);opacity:1}
+.manifest__input:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.manifest__submit{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin-bottom:8px;padding:0 20px;background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:.63rem;letter-spacing:.11em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s}
+.manifest__submit:hover:not(:disabled){background:var(--paper);color:var(--ink);transform:translateY(-2px)}
+.manifest__submit:disabled{background:var(--ink);color:#FFC6AD;cursor:default}
+.manifest__msg{min-height:1.4em;margin-top:11px;font-family:var(--font-mono);font-size:.65rem;letter-spacing:.03em;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.manifest__msg::before{content:"";flex:none;width:6px;height:6px;margin-top:.42em;background:var(--ink);transform:rotate(45deg)}
+.manifest.is-ok .manifest__msg::before{background:var(--paper);box-shadow:0 0 0 1px var(--ink)}
+.manifest.is-error .manifest__field{animation:shakeX .36s linear}
+.manifest.is-error .manifest__msg::before{background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.manifest__note{margin-top:8px;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.035em;line-height:1.6;text-transform:uppercase;color:var(--ink)}
+.footer__wordmark{padding-top:clamp(36px,5vw,72px);line-height:0}
+.footer__wordmark svg{width:100%;height:auto;display:block;overflow:visible}
+.footer__wordmark text{fill:var(--ink);font-family:var(--font-display),Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.footer__cols{display:grid;grid-template-columns:1.1fr 1.25fr 1.1fr 1fr;gap:22px clamp(18px,3.6vw,50px);border-top:1px solid var(--ink);margin-top:clamp(14px,2vw,26px);padding:26px 0 30px}
+.footer__col h3{font-family:var(--font-mono);font-weight:500;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;opacity:.9}
+.footer__col p,.footer__col a{font-size:.82rem;line-height:1.65;color:var(--ink)}
+.footer__col li+li{margin-top:3px}
+.footer__col a{position:relative;display:inline-block}
+.footer__col a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.footer__col a:hover::after{transform:scaleX(1)}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap;border-top:1px solid var(--ink);padding:15px 0 22px;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;line-height:1.6}
+.footer__bottom a{display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid transparent;transition:border-color .25s}
+.footer__bottom a:hover{border-color:var(--ink)}
+
+/* ============================================================
+   responsive
+   ============================================================ */
+@media (max-width:1180px){
+  .hero__mast{grid-template-columns:minmax(0,1.5fr) minmax(280px,.58fr);gap:32px}
+  .seal{width:98px;height:98px;top:-94px;right:-4px}
+  .game-head{padding-right:104px}
+  .panel{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+}
+@media (max-width:1020px){
+  .nav__links{gap:16px}
+  .nav__link span{display:none}
+  .craft__grid{grid-template-columns:1fr}
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;border-left:1px solid var(--ink);gap:0}
+  .tab{border-top:1px solid var(--ink);border-bottom:1px solid var(--line-light);border-right:1px solid var(--line-light)}
+  .tab:nth-child(2){border-right:0}
+  .tabs__foot{grid-column:1/-1;padding-top:2px}
+  .plate{min-height:0}
+  .panel{min-height:0}
+  .panel__art{min-height:380px}
+  .footer__cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1240px){
+  .hero__mast{grid-template-columns:1fr;align-items:start;gap:26px}
+  .hero__title .l2{white-space:normal}
+  .hero__aside{max-width:580px;padding-bottom:0}
+}
+@media (max-width:940px){
+  .hero__strip-mid{display:none}
+  .seal{display:none}
+  .game-head{flex-direction:column;align-items:flex-start;gap:12px;padding-right:0}
+  .game-head__blurb{max-width:52ch}
+  .articles__head{grid-template-columns:1fr;align-items:start}
+  .articles__lede{max-width:48ch}
+  .articles__layout{grid-template-columns:1fr}
+  .sounding{display:none}
+  .footer__top{grid-template-columns:1fr;align-items:start}
+  .manifest{max-width:620px}
+  .section-head{grid-template-columns:1fr;align-items:start}
+  .section-head__copy{max-width:52ch}
+}
+@media (max-width:880px){
+  .nav__links{display:none}
+}
+@media (max-width:900px){
+  .stage{aspect-ratio:16/10}
+}
+@media (max-width:760px){
+  .nav__inner{height:62px;gap:12px}
+  .brand__mark{width:32px;height:32px}
+  .brand__text strong{font-size:1.24rem}
+  .brand__text small{display:none}
+  .nav__clock{display:none}
+  .nav__links{display:none}
+  .sound{padding:0 10px;min-height:38px}
+  .console-wrap{margin-right:5px}
+  .console{box-shadow:7px 7px 0 var(--ink)}
+  .console__bar{flex-wrap:wrap;padding:0 12px;gap:0}
+  .console__id{flex:1 1 100%;min-height:34px;padding:9px 0 7px;border-bottom:1px solid var(--line-dark);font-size:.58rem}
+  .hud{width:100%;display:grid;grid-template-columns:1.25fr .78fr 1.05fr .92fr;margin:0}
+  .hud__cell{padding:9px 9px 9px 10px;min-width:0;min-height:52px}
+  .hud__cell:first-child{border-left:0;padding-left:0}
+  .hud__cell:last-child{padding-right:0}
+  .hud__val{font-size:.92rem}
+  .hud__label{font-size:.5rem;letter-spacing:.12em}
+  .console__foot{padding:10px 12px;font-size:.54rem;gap:7px 14px}
+  .console__best{margin-left:0}
+  .legend--touch{gap:7px 14px}
+  .ledger__head{display:none}
+  .ledger__row{grid-template-columns:30px 48px minmax(0,1fr) auto 24px;grid-template-areas:"no year name name plus" ". . depth status plus";gap:5px 10px;padding:15px 8px 15px 6px}
+  .ledger__no{grid-area:no}.ledger__year{grid-area:year}.ledger__name{grid-area:name}.ledger__depth{grid-area:depth;align-self:center;font-size:.58rem}.ledger__status{grid-area:status;justify-self:start;font-size:.5rem;padding:3px 7px 2px}.ledger__plus{grid-area:plus;align-self:center}
+  .ledger__row:hover,.ledger__row:focus-visible,.ledger__item.is-open .ledger__row{padding-left:12px;padding-right:8px}
+  .ledger__detail p{margin-left:0;padding:2px 16px 22px 64px;font-size:.85rem}
+  .rule{grid-template-columns:32px minmax(0,1fr)}
+  .rule:hover .rule__text,.rule:focus-within .rule__text,.rule:hover .rule__note{transform:translateX(5px)}
+  .sounding{display:none}
+  .footer__cols{grid-template-columns:1fr 1fr;padding-top:22px}
+}
+@media (max-width:820px){
+  .screen{padding:14px;background:rgba(3,11,14,.58);overflow-y:auto}
+  .screen__card{padding:17px 17px 15px;box-shadow:6px 6px 0 rgba(0,0,0,.28)}
+  .screen__kicker{font-size:.53rem;margin-bottom:7px}
+  .screen__card h3{font-size:clamp(1.65rem,6.2vw,2.15rem);line-height:.94}
+  .screen__copy{font-size:.8rem;line-height:1.48;margin-top:8px}
+  .brief{display:none}
+  .screen__rules-mobile{display:block;font-size:.58rem;margin-top:9px}
+  .screen__actions{margin-top:13px;gap:9px 14px}
+  .screen .btn--flare{min-height:44px;padding:0 15px;font-size:.64rem;flex:1 1 auto}
+  .screen .btn kbd{display:none}
+  .screen__best{font-size:.52rem}
+  .screen__best b{font-size:.7rem}
+  .screen__foot{font-size:.52rem;margin-top:9px;line-height:1.45}
+  .result{grid-template-columns:repeat(2,1fr);margin-top:12px}
+  .result div{padding:8px 10px 9px;border-left:1px solid var(--line-dark)}
+  .result div:nth-child(odd){border-left:0;padding-left:0}
+  .result div:nth-child(n+3){border-top:1px solid var(--line-dark)}
+  .result span{font-size:.48rem}
+  .result b{font-size:.88rem}
+  .pause-btn{width:36px;height:36px;top:10px;right:10px}
+  .pulse{right:10px;bottom:10px}
+  .pulse__btn{width:62px;height:62px;font-size:.55rem}
+  .pulse__btn kbd{display:none}
+  .zone-banner{padding:7px 14px 8px;max-width:calc(100% - 96px);top:10px}
+  .zone-banner strong{font-size:1.12rem}
+  .zone-banner span{font-size:.48rem}
+}
+@media (max-width:680px){
+  .hero{padding-top:14px;padding-bottom:64px}
+  .hero__strip{font-size:.53rem;letter-spacing:.09em;padding:9px 0;gap:8px}
+  .hero__strip span:first-child{white-space:normal;line-height:1.45}
+  .hide-sm{display:none}
+  .hero__mast{padding-top:26px;gap:22px}
+  .hero__title{font-size:clamp(3.15rem,15vw,4.7rem);line-height:.86}
+  .hero__title .l2{margin-top:.06em}
+  .hero__lede{font-size:.95rem;line-height:1.58}
+  .hero__actions{gap:10px;margin-top:20px}
+  .hero__actions .btn{flex:1 1 auto}
+  .game-head{margin-bottom:20px}
+  .game-head__title{font-size:2.45rem}
+  .game-head__blurb{font-size:.84rem}
+  .stage{aspect-ratio:5/6.1}
+  .screen{padding:12px;background:rgba(3,11,14,.58);overflow-y:auto}
+  .screen__card{padding:16px 16px 15px;margin-block:auto;box-shadow:6px 6px 0 rgba(0,0,0,.28)}
+  .screen__kicker{font-size:.53rem;margin-bottom:7px}
+  .screen__card h3{font-size:clamp(1.65rem,7.4vw,2.1rem);line-height:.94}
+  .screen__copy{font-size:.79rem;line-height:1.48;margin-top:8px}
+  .brief{display:none}
+  .screen__rules-mobile{display:block;font-size:.57rem;margin-top:9px}
+  .screen__actions{margin-top:13px;gap:9px 14px}
+  .screen .btn--flare{min-height:44px;padding:0 14px;font-size:.64rem;flex:1 1 auto}
+  .screen .btn kbd{display:none}
+  .screen__best{font-size:.52rem}
+  .screen__best b{font-size:.7rem}
+  .screen__foot{font-size:.52rem;margin-top:9px;line-height:1.45}
+  .result{grid-template-columns:repeat(2,1fr);margin-top:12px}
+  .result div{padding:8px 10px 9px;border-left:1px solid var(--line-dark)}
+  .result div:nth-child(odd){border-left:0;padding-left:0}
+  .result div:nth-child(n+3){border-top:1px solid var(--line-dark)}
+  .result span{font-size:.48rem}
+  .result b{font-size:.88rem}
+  .pause-btn{width:36px;height:36px;top:10px;right:10px}
+  .pulse{right:10px;bottom:10px}
+  .pulse__btn{width:62px;height:62px;font-size:.55rem}
+  .pulse__btn kbd{display:none}
+  .zone-banner{padding:7px 14px 8px;max-width:calc(100% - 96px);top:10px}
+  .zone-banner strong{font-size:1.12rem}
+  .zone-banner span{font-size:.48rem}
+  .tabs{grid-template-columns:1fr;border-left:0}
+  .tab{border-right:0;padding:17px 6px}
+  .tab__name{font-size:2.15rem}
+  .tab__sub{font-size:.53rem;margin-top:5px}
+  .tab__num{font-size:.62rem}
+  .plate{box-shadow:6px 6px 0 var(--ink)}
+  .panel{grid-template-columns:1fr}
+  .panel__copy{padding:20px 18px 22px}
+  .panel__meta{font-size:.49rem;padding-bottom:10px}
+  .panel__kicker{margin-top:16px}
+  .panel h3{font-size:2.5rem}
+  .panel__body{font-size:.87rem;line-height:1.6}
+  .specs div{grid-template-columns:1fr;gap:2px;padding:9px 0}
+  .specs dd{text-align:left}
+  .panel__note{margin-top:18px;padding-top:16px}
+  .panel__art{border-left:0;border-top:1px solid var(--line-dark);min-height:0;padding:18px 14px 26px}
+  .panel__stamp{right:12px;bottom:10px}
+  .articles{padding-top:68px}
+  .articles__title{font-size:clamp(2.85rem,13.5vw,4.4rem);margin-top:16px}
+  .rule__text{font-size:clamp(1.72rem,7.6vw,2.4rem);line-height:1.05}
+  .rule__note{font-size:.55rem;line-height:1.55}
+  .register__title{font-size:2.9rem}
+  .register__lede{font-size:.84rem}
+  .ledger__detail p{padding-left:52px}
+  .footer__title{font-size:clamp(2.8rem,12.4vw,4.4rem)}
+  .manifest__field{flex-direction:column;border-bottom:0;gap:10px}
+  .manifest__input{border-bottom:2px solid var(--ink);padding:8px 2px 10px;font-size:1.8rem}
+  .manifest__field:focus-within{box-shadow:none}
+  .manifest__submit{width:100%;margin-bottom:0;min-height:48px}
+  .footer__cols{grid-template-columns:1fr 1fr;gap:22px 18px;padding:22px 0 26px}
+  .footer__col p,.footer__col a{font-size:.77rem;line-height:1.6}
+  .footer__bottom{font-size:.52rem;padding-bottom:20px}
+  .ledger__row{padding-top:14px;padding-bottom:14px}
+  .screen--over .screen__card h3{font-size:1.72rem}
+}
+@media (max-width:380px){
+  .brand__text strong{font-size:1.12rem}
+  .sound{padding:0 9px;gap:7px;font-size:.56rem}
+  .hud__val{font-size:.84rem}
+  .hud__cell{padding-left:8px;padding-right:6px}
+  .hero__title{font-size:2.95rem}
+  .hero__actions .btn{font-size:.64rem;padding:0 .9rem}
+  .rule__text{font-size:1.68rem}
+  .ledger__detail p{padding-left:18px;padding-right:14px}
+  .footer__cols{grid-template-columns:1fr}
+  .panel h3{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .js .reveal{opacity:1;transform:none}
+  .marquee__track{animation:none !important}
+  .seal__rotor{animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="m-bg" cx="20" cy="20" r="19"/>
+        <circle class="m-ring" cx="20" cy="20" r="12"/>
+        <circle class="m-ring2" cx="20" cy="20" r="6.4"/>
+        <circle class="m-dot" cx="20" cy="20" r="2.6"/>
+        <path class="m-wave" d="M4.2 27.4c5.2-4.2 10.6-4.2 15.8 0s10.6 4.2 15.8 0"/>
+      </svg>
+      <span class="brand__text">
+        <strong>MORSE <i>&amp;</i> MANTLE</strong>
+        <small>PELAGIC SALVAGE · EST. 1961</small>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#run" data-nav="run"><span>01</span>The Run</a>
+      <a class="nav__link" href="#craft" data-nav="craft"><span>02</span>The Craft</a>
+      <a class="nav__link" href="#articles" data-nav="articles"><span>03</span>Articles</a>
+      <a class="nav__link" href="#register" data-nav="register"><span>04</span>Register</a>
+    </nav>
+    <div class="nav__tools">
+      <span class="nav__clock"><i aria-hidden="true"></i>UTC <b id="utcClock">00:00:00</b></span>
+      <button class="sound" id="soundToggle" type="button" role="switch" aria-checked="true" aria-label="Sound on">
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="soundText">SOUND ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================================================
+     HERO + GAME
+     ============================================================ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__orb"></div>
+    <svg class="hero__contours" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M1010 -40 C 1080 20, 1140 10, 1190 58 C 1240 106, 1330 74, 1370 132 C 1410 190, 1360 238, 1300 220 C 1240 202, 1210 268, 1140 246 C 1070 224, 1050 160, 1010 140 C 960 114, 952 28, 1010 -40 Z"/>
+        <path d="M1052 -8 C 1100 34, 1168 32, 1212 72 C 1256 112, 1330 92, 1362 140 C 1392 186, 1352 214, 1300 198 C 1248 182, 1218 234, 1162 216 C 1106 198, 1086 152, 1050 130 C 1012 106, 1004 42, 1052 -8 Z"/>
+        <path d="M1096 26 C 1136 56, 1182 58, 1222 88 C 1262 118, 1316 108, 1340 144 C 1362 176, 1330 190, 1294 180 C 1258 170, 1234 202, 1188 190 C 1142 178, 1128 144, 1098 126 C 1070 108, 1062 62, 1096 26 Z"/>
+        <path d="M1160 78 C 1186 94, 1216 96, 1238 112 C 1262 130, 1290 124, 1304 144 C 1316 162, 1298 168, 1280 162 C 1260 156, 1242 170, 1216 162 C 1190 154, 1180 132, 1164 122 C 1148 112, 1140 88, 1160 78 Z"/>
+        <path d="M-40 600 C 40 560, 120 600, 170 566 C 220 532, 300 548, 330 590 C 360 632, 300 672, 250 660 C 200 648, 170 704, 100 696 C 30 688, 10 650, -40 640 Z"/>
+        <path d="M-20 640 C 40 612, 100 642, 142 616 C 184 590, 244 600, 266 626 C 288 652, 252 674, 222 664 C 192 654, 170 688, 120 682 C 70 676, 56 654, -20 668 Z"/>
+        <path d="M40 676 C 80 660, 114 674, 142 658 C 170 642, 206 648, 218 664 C 230 680, 210 688, 194 682 C 178 676, 166 694, 138 690 C 110 686, 102 676, 40 694 Z"/>
+        <path stroke-dasharray="2 7" d="M720 500 C 820 452, 910 462, 988 398 C 1066 334, 1128 342, 1208 292 C 1288 242, 1362 242, 1460 190"/>
+        <circle cx="720" cy="500" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="988" cy="398" r="5" fill="#B23A14" stroke="none"/>
+        <circle cx="1208" cy="292" r="4.5" fill="none" stroke="#B23A14"/>
+        <path d="M700 500h40M720 480v40M968 398h40M988 378v40" stroke-width="1"/>
+        <path d="M0 760 C 140 730, 260 760, 380 742 S 620 730, 760 752 S 1020 764, 1160 738 S 1360 744, 1460 728"/>
+        <path d="M0 792 C 140 762, 270 792, 390 774 S 630 762, 770 784 S 1030 796, 1170 770 S 1370 776, 1470 760"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="hero__strip">
+      <span><span class="hide-sm">EST. 1961 · </span>HALIFAX, NOVA SCOTIA</span>
+      <span class="hero__strip-mid">PELAGIC SALVAGE &amp; SIGNAL RECOVERY</span>
+      <span>LICENCE 004-B · INSURED (MOSTLY)</span>
+    </div>
+    <div class="hero__mast">
+      <h1 class="hero__title" id="heroTitle">
+        <span class="l1">The sea keeps</span>
+        <span class="l1">what it kills.</span>
+        <span class="l2"><em>We file appeals.</em></span>
+      </h1>
+      <aside class="hero__aside" aria-label="About Morse and Mantle">
+        <p class="hero__lede"><strong>Morse &amp; Mantle</strong> is a six-person salvage syndicate with a rusted crane, a suspiciously good hydrophone, and a staunch refusal to accept the ocean’s final answer. We find what sank. We bring back what matters. We invoice whoever stopped paying attention.</p>
+        <div class="hero__actions">
+          <button class="btn btn--solid" id="heroPlay" type="button"><span>Play the run</span><span aria-hidden="true">→</span></button>
+          <a class="btn btn--ghost" href="#craft"><span>The craft</span><span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero__fine">No download. No account. Three hull points. One very calm pilot.</p>
+      </aside>
+    </div>
+
+    <div class="hero__game" id="run">
+      <div class="game-head">
+        <div>
+          <span class="kicker"><i aria-hidden="true"></i>EXHIBIT 07 — LIVE FIELD TEST</span>
+          <h2 class="game-head__title">Play <em>The Narrows</em></h2>
+        </div>
+        <p class="game-head__blurb">A salvage run through water that has been paid to keep secrets. <span>Haul the lost. Dodge the leftover.</span></p>
+      </div>
+      <div class="console-wrap">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="58" fill="#FF4B1F" stroke="#09191B" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="41" fill="none" stroke="#09191B" stroke-width="1"/>
+            <g class="seal__rotor">
+              <path id="sealPath" d="M60,60 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0" fill="none"/>
+              <text font-family="DM Mono, monospace" font-size="7" letter-spacing="1.15" fill="#09191B"><textPath href="#sealPath" startOffset="0">CERTIFIED SEAWORTHY · BUREAU OF SALVAGE · EST. 1961 · </textPath></text>
+            </g>
+            <circle cx="60" cy="60" r="26" fill="#09191B"/>
+            <path d="M45 62c4.5-6.2 9-6.2 13.5 0s9 6.2 13.5 0" fill="none" stroke="#EFE8D8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M59 47l5 5-5 5-5-5z" fill="#FF4B1F"/>
+          </svg>
+        </div>
+        <div class="console" id="console" role="group" aria-label="The Narrows playable salvage run">
+          <div class="console__bar">
+            <div class="console__id"><span class="rec-dot" aria-hidden="true"></span><span>NARROWS-07</span><span class="console__sep">/</span><span class="console__zone" id="hudZone">THE SHALLOWS</span></div>
+            <div class="hud" role="group" aria-label="Dive instruments">
+              <div class="hud__cell"><span class="hud__label">Haul</span><span class="hud__val" id="hudScore">000000</span></div>
+              <div class="hud__cell hud__cell--combo" id="comboCell"><span class="hud__label">Chain</span><span class="hud__val" id="hudCombo">×1</span><span class="combo-timer" aria-hidden="true"><i id="comboBar"></i></span></div>
+              <div class="hud__cell"><span class="hud__label">Depth</span><span class="hud__val" id="hudDepth">0120 m</span></div>
+              <div class="hud__cell"><span class="hud__label">Hull</span><span class="hud__pips" id="hudHull" role="img" aria-label="Hull: 3 of 3"><i></i><i></i><i></i></span></div>
+            </div>
+          </div>
+          <div class="stage" id="stage" data-state="idle">
+            <canvas id="game" tabindex="-1" role="application" aria-label="The Narrows salvage run. Steer with mouse, WASD or arrow keys. Press Space or click to fire a sonar ping. Collect cargo, avoid hazards.">Your browser does not support the canvas element.</canvas>
+            <button class="pause-btn" id="pauseBtn" type="button" aria-label="Pause dive" disabled><i></i><i></i></button>
+            <div class="zone-banner" id="zoneBanner" aria-hidden="true"><span>NOW ENTERING</span><strong>TWILIGHT DRIFT</strong></div>
+            <div class="pulse">
+              <button class="pulse__btn" id="pulseBtn" type="button" aria-label="PING — fire sonar burst" disabled>
+                <span class="pulse__label">PING</span><kbd aria-hidden="true">SPACE</kbd>
+              </button>
+            </div>
+
+            <div class="screen screen--start" id="screenStart" data-screen="start">
+              <div class="screen__card">
+                <span class="screen__kicker">DIVE BRIEF / NARROWS-07</span>
+                <h3>The Narrows: <em>a salvage run.</em></h3>
+                <p class="screen__copy">Steer the <strong>Lucky Pierre</strong> through the trench. Haul up what the sea forgot. Dodge what it remembers.</p>
+                <ul class="brief">
+                  <li><span class="brief__ico" aria-hidden="true">▣</span><p><b>HAUL</b>Crates 100 · Bottles 250 · Black boxes 500. Chain pickups to raise your multiplier.</p></li>
+                  <li><span class="brief__ico" aria-hidden="true">◎</span><p><b>PING</b>A sonar burst pulls cargo toward you and stuns nearby trouble. It costs a full meter.</p></li>
+                  <li><span class="brief__ico" aria-hidden="true">◇</span><p><b>SURVIVE</b>Three hull points. The Narrows gets faster, darker and less polite.</p></li>
+                </ul>
+                <p class="screen__rules-mobile">Haul cargo · Chain pickups · Ping to pull &amp; stun · 3 hull points</p>
+                <div class="screen__actions">
+                  <button class="btn btn--flare" id="startBtn" type="button"><span>Begin the descent</span><kbd>ENTER</kbd></button>
+                  <span class="screen__best">BEST HAUL <b id="startBest">000000</b></span>
+                </div>
+                <p class="screen__foot"><span class="for-fine">Mouse / WASD to steer · Click / Space to ping · P to pause</span><span class="for-coarse">Drag to steer · Tap PING to fire sonar · Tap II to pause</span></p>
+              </div>
+            </div>
+
+            <div class="screen screen--pause" id="screenPause" data-screen="pause" hidden>
+              <div class="screen__card screen__card--small">
+                <span class="screen__kicker">DIVE SUSPENDED</span>
+                <h3>The sea waits. <em>It has nothing else on.</em></h3>
+                <p class="screen__copy">Take your time. The pressure isn’t going anywhere.</p>
+                <div class="screen__actions">
+                  <button class="btn btn--flare" id="resumeBtn" type="button"><span>Resume the dive</span><kbd>P</kbd></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="screen screen--over" id="screenOver" data-screen="over" hidden>
+              <div class="screen__card screen__card--over">
+                <span class="screen__kicker">DIVE TERMINATED / HULL BREACH</span>
+                <h3 id="overTitle">A respectable haul. <em>The trench has filed a complaint.</em></h3>
+                <p class="screen__copy" id="overQuip"></p>
+                <div class="result">
+                  <div><span>Haul</span><b id="overScore">0</b></div>
+                  <div><span>Depth</span><b id="overDepth">0 m</b></div>
+                  <div><span>Best chain</span><b id="overChain">×1</b></div>
+                  <div><span>Best haul</span><b id="overBest">0</b></div>
+                </div>
+                <div class="screen__actions">
+                  <button class="btn btn--flare" id="againBtn" type="button"><span>Dive again</span><kbd>ENTER</kbd></button>
+                  <span class="newbest" id="newBest" hidden>New record — the adjuster is furious</span>
+                </div>
+                <p class="screen__foot"><span class="for-fine">Press R or Enter for an instant restart.</span><span class="for-coarse">Tap Dive Again — the trench will still be here.</span></p>
+              </div>
+            </div>
+            <div class="sr-only" id="liveStatus" role="status" aria-live="polite"></div>
+          </div>
+          <div class="console__foot">
+            <div class="legend legend--desktop">
+              <span><kbd>MOUSE</kbd> / <kbd>WASD</kbd> steer</span>
+              <span><kbd>CLICK</kbd> / <kbd>SPACE</kbd> sonar ping</span>
+              <span><kbd>P</kbd> pause</span>
+            </div>
+            <div class="legend legend--touch">
+              <span><kbd>DRAG</kbd> steer</span>
+              <span><kbd>TAP PING</kbd> sonar burst</span>
+              <span><kbd>II</kbd> pause</span>
+            </div>
+            <div class="console__best">BEST HAUL <b id="footBest">000000</b><span class="sep"> / </span><span id="footBestMeta">NO DIVES ON RECORD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KINETIC MARQUEE
+     ============================================================ -->
+<div class="kinetic" aria-hidden="true">
+  <div class="marquee marquee--flare">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i>
+      </div>
+      <div class="marquee__group">
+        <span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i><span>What the sea took</span><i>✳</i><span><em>we invoice</em></span><i>✳</i>
+      </div>
+    </div>
+  </div>
+  <div class="marquee marquee--ink">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i><span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i><span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i>
+      </div>
+      <div class="marquee__group">
+        <span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i><span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i><span>No wreck too small</span><i>·</i><span><b>No depth too rude</b></span><i>·</i><span>No refunds on salvage</span><i>·</i><span><b>No questions before lunch</b></span><i>·</i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CRAFT / TABS
+     ============================================================ -->
+<section class="craft" id="craft" aria-labelledby="craftTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <span class="eyebrow">02 — The Craft</span>
+        <h2 class="section-head__title" id="craftTitle">Nothing down there<br>wants to be <em>found.</em></h2>
+      </div>
+      <p class="section-head__copy reveal" style="--d:.1s">Salvage is ten percent sonar, twenty percent hydraulics, and seventy percent refusing to take “it’s gone” for an answer. <strong>Four departments. One very long invoice.</strong></p>
+    </div>
+
+    <div class="craft__grid">
+      <div class="reveal">
+        <div class="tabs" role="tablist" aria-label="Departments of the craft" aria-orientation="vertical">
+          <button class="tab" id="tab-1" type="button" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0">
+            <span class="tab__num">01</span>
+            <span><span class="tab__name">The Listening</span><span class="tab__sub">Hydrophone array / 400 km²</span></span>
+            <span class="tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+            <span class="tab__num">02</span>
+            <span><span class="tab__name">The Descent</span><span class="tab__sub">Bathyscaphe Lucky Pierre / 11,000 m</span></span>
+            <span class="tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="tab" id="tab-3" type="button" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+            <span class="tab__num">03</span>
+            <span><span class="tab__name">The Paperwork</span><span class="tab__sub">Salvage claim / Form 12-B</span></span>
+            <span class="tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="tab" id="tab-4" type="button" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">
+            <span class="tab__num">04</span>
+            <span><span class="tab__name">The Afterlife</span><span class="tab__sub">Conservation / 84% returned</span></span>
+            <span class="tab__arrow" aria-hidden="true">→</span>
+          </button>
+          <div class="tabs__foot"><span>Select a department</span><span>4 specimens on file</span></div>
+        </div>
+      </div>
+
+      <div class="plate reveal" style="--d:.12s">
+        <!-- PANEL 1 -->
+        <article class="panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          <div class="panel__copy">
+            <div class="panel__meta"><span>Specimen 01 / 04</span><span>Dept. of Listening</span></div>
+            <span class="panel__kicker">01 — The Listening</span>
+            <h3>We don’t search. <em>We listen.</em></h3>
+            <p class="panel__body">Every wreck makes a noise it doesn’t mean to: a hull ticking in the cold, a propeller humming one note it can’t forget. Our hydrophone arrays drag the seabed for those tells. <strong>Then we sit very still and take notes.</strong></p>
+            <dl class="specs">
+              <div><dt>Array reach</dt><dd>400 km² of very quiet water</dd></div>
+              <div><dt>Finest recorded tell</dt><dd>−94 dB, three miles down</dd></div>
+              <div><dt>Night shift</dt><dd>Two insomniacs and one thermos</dd></div>
+            </dl>
+            <blockquote class="panel__note">“The sea is loud about nothing and shy about everything.”</blockquote>
+          </div>
+          <div class="panel__art" aria-hidden="true">
+            <svg viewBox="0 0 460 380" class="art art--sonar">
+              <defs>
+                <radialGradient id="sonarGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FF4B1F" stop-opacity=".6"/>
+                  <stop offset="100%" stop-color="#FF4B1F" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <path d="M20 62 C 70 54, 120 70, 170 62 S 270 54, 330 64 S 420 68, 450 60" fill="none" stroke="#8FB8AE" stroke-opacity=".45" stroke-width="1"/>
+              <g fill="none" stroke="#F3ECDC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M56 44 L64 55 L118 55 L128 43 Z" fill="#123B3F"/>
+                <path d="M82 43 L82 28 L106 43"/>
+                <path d="M74 43 L78 31 L82 31"/>
+              </g>
+              <text x="52" y="78" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.4" fill="#A7BDB5">MV ARDENT / 06:12 UTC</text>
+              <path d="M98 56 C 104 110, 86 146, 104 198" fill="none" stroke="#D7A144" stroke-width="1.3"/>
+              <g fill="none" stroke="#9FE6D2" stroke-width="1.2">
+                <circle class="sonar-ring r1" cx="104" cy="206" r="64"/>
+                <circle class="sonar-ring r2" cx="104" cy="206" r="128"/>
+                <circle class="sonar-ring r3" cx="104" cy="206" r="196"/>
+              </g>
+              <path d="M110 208 L326 284" stroke="#FF4B1F" stroke-width="1.2" stroke-dasharray="3 6" class="dash-move"/>
+              <circle cx="330" cy="286" r="16" fill="url(#sonarGlow)"/>
+              <circle cx="330" cy="286" r="4" fill="#FF4B1F"/>
+              <g transform="rotate(-9 360 300)">
+                <path d="M276 300 L436 300 L414 334 L300 334 Z" fill="#143E40" stroke="#6E9C92" stroke-width="1.5"/>
+                <path d="M318 300 L318 270 L356 270 L356 300" fill="#103336" stroke="#6E9C92" stroke-width="1.5"/>
+                <path d="M336 270 L336 240 M326 250 L350 250" stroke="#6E9C92" stroke-width="1.5"/>
+                <path d="M300 316 L412 316" stroke="#0B282B" stroke-width="2"/>
+                <circle cx="332" cy="285" r="3.5" fill="#FF4B1F"/>
+                <path d="M366 286 L392 286" stroke="#D7A144" stroke-width="2"/>
+              </g>
+              <g transform="translate(104 206)">
+                <circle r="14" fill="#FF4B1F" opacity=".16"/>
+                <circle r="6.5" fill="#0A1D1F" stroke="#F3ECDC" stroke-width="1.6"/>
+                <circle r="2.2" fill="#FF4B1F"/>
+              </g>
+              <path d="M0 342 C 60 328, 110 350, 170 340 S 290 328, 350 344 S 430 352, 460 338 L460 380 L0 380 Z" fill="#0B2528"/>
+              <path d="M0 342 C 60 328, 110 350, 170 340 S 290 328, 350 344 S 430 352, 460 338" fill="none" stroke="#6E9C92" stroke-opacity=".5" stroke-width="1"/>
+              <g fill="#A7BDB5" opacity=".55">
+                <circle cx="386" cy="132" r="1.6"/><circle cx="406" cy="152" r="1.1"/><circle cx="360" cy="164" r="1.4"/><circle cx="260" cy="236" r="1.2"/>
+              </g>
+              <g>
+                <rect x="336" y="342" width="98" height="22" fill="#0A1D1F" stroke="#F3ECDC" stroke-opacity=".35"/>
+                <text x="346" y="356" font-family="DM Mono, monospace" font-size="8" letter-spacing="1" fill="#F3ECDC">TELL −94 dB</text>
+              </g>
+              <text x="24" y="26" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.6" fill="#A7BDB5">PLATE 01 / HYDROPHONE ARRAY</text>
+            </svg>
+            <span class="panel__stamp">FIG. 01 / SONAR</span>
+          </div>
+        </article>
+
+        <!-- PANEL 2 -->
+        <article class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="panel__copy">
+            <div class="panel__meta"><span>Specimen 02 / 04</span><span>Dept. of Descent</span></div>
+            <span class="panel__kicker">02 — The Descent</span>
+            <h3>Six tonnes of bad news, <em>in a brass shell.</em></h3>
+            <p class="panel__body">The <strong>Lucky Pierre</strong> is a 1968 bathyscaphe with a crane for an arm, a searchlight for a conscience, and a name nobody aboard remembers voting on. She descends at two metres a second and complains the whole way. We wouldn’t trade her for a fleet.</p>
+            <dl class="specs">
+              <div><dt>Crush depth</dt><dd>11,000 m (insured to 6,000)</dd></div>
+              <div><dt>Crew</dt><dd>One pilot, one very calm co-pilot</dd></div>
+              <div><dt>Arm reach</dt><dd>4.2 m, with a gentle hand</dd></div>
+              <div><dt>Air supply</dt><dd>14 hours, or one long argument</dd></div>
+            </dl>
+            <blockquote class="panel__note">“She has never missed a pickup. She has missed several icebergs.”</blockquote>
+          </div>
+          <div class="panel__art" aria-hidden="true">
+            <svg viewBox="0 0 460 380" class="art art--sub">
+              <text x="24" y="26" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.6" fill="#A7BDB5">PLATE 02 / BATHYSCAPHE MK. IV</text>
+              <text x="24" y="46" font-family="DM Mono, monospace" font-size="7.4" letter-spacing="1.3" fill="#8FB8AE">RATED 11,000 M / AIR 14 H / CREW 02</text>
+              <g class="sub-bob">
+                <path d="M132 178 L34 142 L34 226 L132 200 Z" fill="#F3ECDC" opacity=".08"/>
+                <g stroke="#F3ECDC" stroke-width="1.4" fill="none">
+                  <path d="M126 192 L96 210" stroke="#FF4B1F" stroke-width="2.4"/>
+                  <circle cx="126" cy="192" r="3.2" fill="#FF4B1F" stroke="none"/>
+                  <circle cx="96" cy="210" r="3" fill="#F3ECDC" stroke="none"/>
+                  <path d="M96 210 V226"/>
+                </g>
+                <g transform="rotate(-7 96 242)">
+                  <rect x="80" y="226" width="32" height="28" fill="#C58F4C" stroke="#F3ECDC" stroke-width="1.5"/>
+                  <path d="M86 226 V254 M106 226 V254 M80 240 H112" stroke="#7A532C" stroke-width="2.5"/>
+                  <path d="M88 248 l5 5 l9 -11" stroke="#F3ECDC" stroke-width="1.3" fill="none"/>
+                </g>
+                <g fill="none" stroke="#8FB8AE" stroke-width="2" stroke-linecap="round">
+                  <path d="M158 232 L150 250 L250 250 L242 232"/>
+                  <path d="M170 250 L166 256 M236 250 L240 256" stroke-width="1.5"/>
+                </g>
+                <g transform="translate(343 192)">
+                  <g class="prop">
+                    <ellipse cx="0" cy="-10" rx="3" ry="10" fill="#F3ECDC" opacity=".85"/>
+                    <ellipse cx="0" cy="10" rx="3" ry="10" fill="#F3ECDC" opacity=".45"/>
+                  </g>
+                  <circle r="4.5" fill="#D7A144" stroke="#F3ECDC" stroke-width="1.4"/>
+                </g>
+                <path d="M300 172 L342 150 L332 190 L342 230 L300 212 Z" fill="#9A6C2C" stroke="#F3ECDC" stroke-width="1.5"/>
+                <rect x="128" y="158" width="190" height="70" rx="35" fill="#D7A144" stroke="#F3ECDC" stroke-width="1.8"/>
+                <clipPath id="subClip"><rect x="128" y="158" width="190" height="70" rx="35"/></clipPath>
+                <g clip-path="url(#subClip)">
+                  <rect x="252" y="158" width="18" height="70" fill="#FF4B1F"/>
+                  <rect x="128" y="158" width="190" height="18" fill="#F3ECDC" opacity=".14"/>
+                  <path d="M140 176 C 180 164, 250 164, 306 174" stroke="#F3ECDC" stroke-opacity=".35" fill="none"/>
+                </g>
+                <rect x="204" y="148" width="34" height="12" rx="4" fill="#B8862F" stroke="#F3ECDC" stroke-width="1.5"/>
+                <path d="M214 148 V140 M228 148 V140 M210 140 H232 M228 140 L236 118" stroke="#F3ECDC" stroke-width="1.4" fill="none"/>
+                <circle cx="236" cy="118" r="3" fill="#FF4B1F"/>
+                <circle cx="210" cy="192" r="17" fill="#0A1D1F" stroke="#F3ECDC" stroke-width="2.5"/>
+                <circle cx="210" cy="192" r="11" fill="#1B5B52"/>
+                <path d="M203 188 A 8 8 0 0 1 212 184" stroke="#F3ECDC" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <circle cx="262" cy="192" r="11" fill="#0A1D1F" stroke="#F3ECDC" stroke-width="2"/>
+                <circle cx="262" cy="192" r="6" fill="#1B5B52"/>
+                <circle cx="284" cy="192" r="5" fill="#0A1D1F" stroke="#F3ECDC" stroke-width="1.6"/>
+                <g fill="#6B4B1C"><circle cx="150" cy="174" r="1.4"/><circle cx="150" cy="212" r="1.4"/><circle cx="300" cy="180" r="1.4"/><circle cx="300" cy="208" r="1.4"/></g>
+                <g fill="none" stroke="#A7D8CC" stroke-width="1.2" opacity=".8">
+                  <circle class="bub b1" cx="352" cy="170" r="3.5"/><circle class="bub b2" cx="362" cy="148" r="2"/><circle class="bub b3" cx="344" cy="128" r="4"/>
+                </g>
+              </g>
+              <g stroke="#8FB8AE" stroke-opacity=".55" stroke-width="1" fill="none">
+                <path d="M116 262 H346"/>
+                <path d="M116 254 V270 M346 254 V270"/>
+                <path d="M116 262 l7 -3 v6 z M346 262 l-7 -3 v6 z" fill="#8FB8AE" stroke="none"/>
+              </g>
+              <text x="231" y="280" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.2" fill="#A7BDB5">6.4 M (MORE WITH CRANE)</text>
+              <g font-family="DM Mono, monospace" font-size="8" letter-spacing="1.2" fill="#A7BDB5">
+                <path d="M227 192 L378 108 H446" stroke="#8FB8AE" stroke-opacity=".5" fill="none"/>
+                <text x="380" y="102">ONE CALM PILOT</text>
+              </g>
+              <g transform="rotate(-5 387 312)">
+                <rect x="340" y="300" width="94" height="24" fill="none" stroke="#FF4B1F" stroke-width="1.4"/>
+                <text x="387" y="315" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.2" fill="#FF4B1F">LUCKY PIERRE</text>
+              </g>
+            </svg>
+            <span class="panel__stamp">FIG. 02 / DESCENT</span>
+          </div>
+        </article>
+
+        <!-- PANEL 3 -->
+        <article class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="panel__copy">
+            <div class="panel__meta"><span>Specimen 03 / 04</span><span>Dept. of Paperwork</span></div>
+            <span class="panel__kicker">03 — The Paperwork</span>
+            <h3>The sea has no receipts. <em>We bring our own.</em></h3>
+            <p class="panel__body">Salvage is a legal profession, mostly. Before anything leaves the seabed we file <strong>Form 12-B</strong> with the Receiver of Wreck, notify the underwriters, and stamp everything twice. By the time the paperwork is done, the object is usually ours. If it isn’t, we invoice for the stamps.</p>
+            <dl class="specs">
+              <div><dt>Form 12-B</dt><dd>Fourteen pages, none of them optional</dd></div>
+              <div><dt>Average claim</dt><dd>Settled in 41 days or one strongly worded fax</dd></div>
+              <div><dt>Filing cabinet</dt><dd>Fireproof, waterproof, slightly damp</dd></div>
+            </dl>
+            <blockquote class="panel__note">“Possession is nine-tenths of the law. Paperwork is the other nine-tenths.”</blockquote>
+          </div>
+          <div class="panel__art" aria-hidden="true">
+            <svg viewBox="0 0 460 380" class="art art--claim">
+              <text x="24" y="26" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.6" fill="#A7BDB5">PLATE 03 / ONE OF FOURTEEN PAGES</text>
+              <g class="paper-sway">
+                <g transform="rotate(-7 230 190)">
+                  <rect x="112" y="42" width="236" height="304" fill="#FF4B1F"/>
+                  <rect x="106" y="36" width="236" height="304" fill="#EFE8D8" stroke="#09191B" stroke-width="1.5"/>
+                  <text x="126" y="64" font-family="DM Mono, monospace" font-size="7.6" font-weight="500" letter-spacing="1.6" fill="#09191B">FORM 12-B / RECEIVER OF WRECK</text>
+                  <path d="M126 72 H322" stroke="#09191B" stroke-width="1.2"/>
+                  <text x="126" y="104" font-family="Instrument Serif, Georgia, serif" font-size="29" fill="#09191B">Salvage Claim</text>
+                  <text x="126" y="120" font-family="DM Mono, monospace" font-size="7.2" letter-spacing="1.1" fill="#4E5F5B">PARTICULARS OF WRECK — SECTION 4</text>
+                  <g font-family="DM Mono, monospace" font-size="7.4" letter-spacing="1" fill="#4E5F5B">
+                    <text x="126" y="146">VESSEL</text><text x="126" y="162" fill="#09191B" font-size="8.8">ARDENT BELL (EX-ST. AGNES)</text>
+                    <path d="M126 168 H322" stroke="#09191B" stroke-opacity=".35"/>
+                    <text x="126" y="184">DEPTH OF RECOVERY</text><text x="252" y="184" fill="#09191B">214 M</text>
+                    <path d="M126 192 H322" stroke="#09191B" stroke-opacity=".35"/>
+                    <text x="126" y="208">CONDITION ON ARRIVAL</text>
+                    <text x="126" y="224" fill="#09191B" font-family="Instrument Serif, Georgia, serif" font-size="15" font-style="italic">Still ringing. Slightly salty.</text>
+                    <path d="M126 234 H322" stroke="#09191B" stroke-opacity=".35"/>
+                    <text x="126" y="250">CLAIMANT</text><text x="126" y="266" fill="#09191B" font-size="8.4">MORSE &amp; MANTLE (FOR EVERYONE)</text>
+                    <path d="M126 274 H322" stroke="#09191B" stroke-opacity=".35"/>
+                    <text x="126" y="292">DECLARED VALUE</text><text x="262" y="292" fill="#09191B">£ 4,200</text>
+                  </g>
+                  <g transform="translate(126 309)" font-family="DM Mono, monospace" font-size="6" letter-spacing=".3" fill="#09191B">
+                    <rect x="0" y="-7" width="8" height="8" fill="none" stroke="#09191B" stroke-width="1"/><path d="M1.5 -3.5 l2.5 2.5 l4.5 -5.5" stroke="#B23A14" stroke-width="1.5" fill="none"/>
+                    <text x="13" y="0">SALVAGE CLAIMED</text>
+                    <rect x="82" y="-7" width="8" height="8" fill="none" stroke="#09191B" stroke-width="1"/><path d="M83.5 -3.5 l2.5 2.5 l4.5 -5.5" stroke="#B23A14" stroke-width="1.5" fill="none"/>
+                    <text x="95" y="0">UNDERWRITERS TOLD</text>
+                  </g>
+                  <path d="M132 329 C 148 313, 158 341, 174 325 S 196 317, 210 329 S 232 315, 246 327 S 262 323, 270 329" fill="none" stroke="#09191B" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M126 336 H276" stroke="#09191B" stroke-opacity=".4"/>
+                </g>
+                <g transform="rotate(-13 356 308)">
+                  <g class="stamp">
+                    <circle cx="356" cy="308" r="42" fill="#EFE8D8" fill-opacity=".62" stroke="#B23A14" stroke-width="2.8"/>
+                    <circle cx="356" cy="308" r="34" fill="none" stroke="#B23A14" stroke-width="1.1"/>
+                    <path d="M326 301 H386" stroke="#B23A14" stroke-width="1"/>
+                    <text x="356" y="293" text-anchor="middle" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.7" fill="#B23A14">RECEIVED</text>
+                    <text x="356" y="314" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="12.5" font-style="italic" fill="#B23A14">under protest</text>
+                    <text x="356" y="329" text-anchor="middle" font-family="DM Mono, monospace" font-size="4.9" letter-spacing=".5" fill="#B23A14">HALIFAX · 1962</text>
+                  </g>
+                </g>
+                <g fill="none" stroke="#D7A144" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M330 42 V84 C330 96, 314 96, 314 84 V48 C314 40, 324 40, 324 48 V78"/>
+                </g>
+              </g>
+              <g transform="rotate(-4 88 140)">
+                <rect x="46" y="128" width="84" height="24" fill="#FF4B1F" stroke="#09191B" stroke-width="1.2"/>
+                <text x="88" y="143" text-anchor="middle" font-family="DM Mono, monospace" font-size="7.8" font-weight="500" letter-spacing="1.4" fill="#09191B">EXHIBIT 12-B</text>
+              </g>
+            </svg>
+            <span class="panel__stamp">FIG. 03 / CLAIM</span>
+          </div>
+        </article>
+
+        <!-- PANEL 4 -->
+        <article class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+          <div class="panel__copy">
+            <div class="panel__meta"><span>Specimen 04 / 04</span><span>Dept. of Afterlife</span></div>
+            <span class="panel__kicker">04 — The Afterlife</span>
+            <h3>Every wreck deserves <em>a second act.</em></h3>
+            <p class="panel__body">An object pulled from the dark arrives with two histories: the one it had, and the one it kept underwater. Our conservation bench dries, stabilises and argues with both. Then it goes home, goes to a museum, or goes on the shelf behind the kettle where we keep <strong>the things nobody has claimed.</strong></p>
+            <dl class="specs">
+              <div><dt>Returned to owners</dt><dd>84% (the rest send postcards)</dd></div>
+              <div><dt>Longest restoration</dt><dd>11 years, one very stubborn bell</dd></div>
+              <div><dt>Unclaimed shelf</dt><dd>Ask about the left shoes</dd></div>
+            </dl>
+            <blockquote class="panel__note">“We don’t keep souvenirs. We keep custody.”</blockquote>
+          </div>
+          <div class="panel__art" aria-hidden="true">
+            <svg viewBox="0 0 460 380" class="art art--after">
+              <defs>
+                <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#FFB45C" stop-opacity=".7"/>
+                  <stop offset="100%" stop-color="#FFB45C" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="bellGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#D7A144" stop-opacity=".3"/>
+                  <stop offset="100%" stop-color="#D7A144" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <text x="24" y="26" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.6" fill="#A7BDB5">PLATE 04 / CONSERVATION BENCH</text>
+              <path d="M52 322 V164 C 52 74, 132 38, 230 38 C 328 38, 408 74, 408 164 V322" fill="none" stroke="#8FB8AE" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 6"/>
+              <ellipse cx="196" cy="214" rx="140" ry="122" fill="url(#bellGlow)"/>
+              <path d="M150 74 H250" stroke="#F3ECDC" stroke-opacity=".6" stroke-width="2"/>
+              <g class="bell-swing">
+                <path d="M190 74 V122" stroke="#F3ECDC" stroke-width="1.6"/>
+                <g class="bell-wave" fill="none" stroke="#FF4B1F" stroke-width="1.4" stroke-linecap="round">
+                  <path d="M240 156 A 42 42 0 0 1 240 206"/>
+                  <path d="M254 144 A 58 58 0 0 1 254 218"/>
+                </g>
+                <path d="M156 232 C 154 204, 162 166, 190 156 C 218 166, 226 204, 224 232 L 238 248 L 142 248 Z" fill="#D7A144" stroke="#F3ECDC" stroke-width="1.8" stroke-linejoin="round"/>
+                <rect x="140" y="240" width="100" height="11" rx="5" fill="#B8862F" stroke="#F3ECDC" stroke-width="1.6"/>
+                <path d="M170 232 C 168 208, 172 184, 184 170" fill="none" stroke="#F3ECDC" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M172 216 C 186 204, 200 204, 214 216" fill="none" stroke="#8A5E22" stroke-opacity=".6" stroke-width="1.5"/>
+                <circle cx="190" cy="252" r="9" fill="#F3ECDC" stroke="#09191B" stroke-width="1.4"/>
+                <path d="M186 248 A 5 5 0 0 1 194 248" fill="none" stroke="#09191B" stroke-width="1.2"/>
+                <text x="190" y="197" text-anchor="middle" font-family="DM Mono, monospace" font-size="6.2" letter-spacing="1" fill="#09191B">ST. AGNES</text>
+                <text x="190" y="206" text-anchor="middle" font-family="DM Mono, monospace" font-size="6.2" letter-spacing="1" fill="#09191B">1911</text>
+              </g>
+              <g class="lantern">
+                <circle cx="102" cy="270" r="58" fill="url(#lanternGlow)"/>
+                <path d="M86 250 C 86 228, 118 228, 118 250" fill="none" stroke="#F3ECDC" stroke-width="2"/>
+                <rect x="82" y="250" width="40" height="7" rx="2" fill="#D7A144" stroke="#F3ECDC" stroke-width="1.4"/>
+                <rect x="86" y="257" width="32" height="38" rx="3" fill="#0A1D1F" stroke="#F3ECDC" stroke-width="1.5"/>
+                <rect x="92" y="262" width="20" height="28" rx="2" fill="#FFB45C" opacity=".9"/>
+                <path class="flame" d="M102 267 C 108 277, 106 287, 102 289 C 98 287, 96 277, 102 267 Z" fill="#FFF3D6"/>
+                <rect x="82" y="295" width="40" height="8" rx="2" fill="#B8862F" stroke="#F3ECDC" stroke-width="1.4"/>
+                <path d="M122 276 L140 286" stroke="#A7BDB5" stroke-width="1"/>
+                <g transform="rotate(8 164 296)">
+                  <rect x="136" y="284" width="56" height="24" fill="#EFE8D8" stroke="#09191B"/>
+                  <text x="164" y="295" text-anchor="middle" font-family="DM Mono, monospace" font-size="6" letter-spacing=".8" fill="#09191B">UNCLAIMED</text>
+                  <text x="164" y="304" text-anchor="middle" font-family="DM Mono, monospace" font-size="6" letter-spacing=".8" fill="#B23A14">BOX 14 / LAMP</text>
+                </g>
+              </g>
+              <rect x="58" y="316" width="344" height="11" fill="#123B3F" stroke="#F3ECDC" stroke-opacity=".6" stroke-width="1.2"/>
+              <path d="M78 327 V354 M382 327 V354" stroke="#8FB8AE" stroke-opacity=".5" stroke-width="2"/>
+              <g transform="rotate(4 330 246)">
+                <rect x="270" y="184" width="122" height="132" fill="#EFE8D8" stroke="#09191B" stroke-width="1.5"/>
+                <rect x="270" y="184" width="122" height="20" fill="#09191B"/>
+                <text x="280" y="197" font-family="DM Mono, monospace" font-size="7" letter-spacing="1.2" fill="#F3ECDC">CATALOGUE No. 1962-014</text>
+                <text x="280" y="224" font-family="Instrument Serif, Georgia, serif" font-size="19" fill="#09191B">The Ardent</text>
+                <text x="280" y="242" font-family="Instrument Serif, Georgia, serif" font-size="19" font-style="italic" fill="#B23A14">Bell</text>
+                <path d="M280 252 H382" stroke="#09191B" stroke-opacity=".35"/>
+                <g font-family="DM Mono, monospace" font-size="6.8" letter-spacing=".8" fill="#4E5F5B">
+                  <text x="280" y="265">ORIGIN  ST. AGNES</text>
+                  <text x="280" y="276">DEPTH   214 M</text>
+                  <text x="280" y="287">STATUS  RETURNED</text>
+                </g>
+                <g transform="rotate(-8 356 298)">
+                  <rect x="326" y="289" width="62" height="18" fill="none" stroke="#B23A14" stroke-width="1.4"/>
+                  <text x="357" y="301" text-anchor="middle" font-family="DM Mono, monospace" font-size="7" font-weight="500" letter-spacing="1.2" fill="#B23A14">RETURNED</text>
+                </g>
+              </g>
+              <text x="24" y="356" font-family="DM Mono, monospace" font-size="7.4" letter-spacing="1.5" fill="#A7BDB5">DRIED · CATALOGUED · ARGUED WITH · RETURNED</text>
+            </svg>
+            <span class="panel__stamp">FIG. 04 / AFTERLIFE</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ARTICLES / MANIFESTO / REGISTER
+     ============================================================ -->
+<section class="articles" id="articles" aria-labelledby="articlesTitle">
+  <div class="articles__glow" aria-hidden="true"></div>
+  <svg class="articles__bg" viewBox="0 0 1440 1100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M980 120 C 1080 20, 1250 40, 1330 130 C 1410 220, 1370 330, 1270 350 C 1170 370, 1160 480, 1040 500 C 920 520, 880 420, 940 340 C 1000 260, 900 200, 980 120 Z"/>
+      <path d="M1010 150 C 1090 72, 1230 86, 1296 156 C 1362 226, 1332 304, 1250 320 C 1170 336, 1160 436, 1060 452 C 964 466, 936 402, 984 336 C 1032 270, 946 214, 1010 150 Z"/>
+      <path d="M1044 182 C 1108 120, 1208 130, 1260 184 C 1312 238, 1292 280, 1228 292 C 1166 304, 1158 388, 1080 400 C 1006 412, 986 376, 1024 328 C 1064 280, 990 232, 1044 182 Z"/>
+      <path d="M-80 760 C 40 690, 160 740, 250 690 C 340 640, 470 690, 520 780 C 570 870, 470 960, 360 930 C 250 900, 180 1010, 60 980 C -60 950, -140 890, -80 760 Z"/>
+      <path d="M-20 790 C 70 732, 170 772, 238 732 C 306 692, 408 730, 446 800 C 484 870, 408 934, 326 912 C 244 890, 186 970, 94 948 C 2 926, -80 884, -20 790 Z"/>
+      <path d="M60 816 C 120 776, 190 802, 232 772 C 276 744, 342 768, 366 814 C 390 860, 340 900, 286 886 C 232 872, 196 918, 138 904 C 80 890, 30 862, 60 816 Z"/>
+      <path d="M0 1080 C 200 1020, 380 1070, 560 1030 S 900 1020, 1120 1050 S 1340 1030, 1480 1010"/>
+      <path d="M0 1110 C 200 1050, 390 1100, 570 1060 S 910 1050, 1130 1080 S 1350 1060, 1490 1040"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="articles__head">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--dark">03 — Ship’s Articles</span>
+        <h2 class="articles__title" id="articlesTitle">Seven rules<br>for going <em>under.</em></h2>
+      </div>
+      <p class="articles__lede reveal" style="--d:.1s">Ratified by the crew in 1961, amended twice, ignored often. <strong>Read them before you descend.</strong> The trench has read them and is not impressed.</p>
+    </div>
+
+    <div class="articles__layout">
+      <div class="rules" id="rules">
+        <div class="rule reveal">
+          <span class="rule__num">01</span>
+          <div><p class="rule__text">The sea is not a metaphor. It is cold, and <em>it is insured.</em></p><p class="rule__note">See Schedule 4, clause 9.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.04s">
+          <span class="rule__num">02</span>
+          <div><p class="rule__text">A ping is a question. <em>A reply is a contract.</em></p><p class="rule__note">Never hang up first.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.08s">
+          <span class="rule__num">03</span>
+          <div><p class="rule__text">Never trust a calm surface <em>or a cheap sonar.</em></p><p class="rule__note">Both are hiding something.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.04s">
+          <span class="rule__num">04</span>
+          <div><p class="rule__text">Recover the object. Recover the story. <em>Invoice for both.</em></p><p class="rule__note">The story is the markup.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.08s">
+          <span class="rule__num">05</span>
+          <div><p class="rule__text">What the sea keeps, <em>it keeps badly.</em></p><p class="rule__note">File before it rusts.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.04s">
+          <span class="rule__num">06</span>
+          <div><p class="rule__text">No diver is a hero <em>before lunch.</em></p><p class="rule__note">Eat the sandwich. Then the abyss.</p></div>
+        </div>
+        <div class="rule reveal" style="--d:.08s">
+          <span class="rule__num">07</span>
+          <div><p class="rule__text">We do not conquer the ocean. <em>We negotiate a release.</em></p><p class="rule__note">Bring a lawyer who can swim.</p></div>
+        </div>
+        <div class="articles__sign reveal">
+          <span>Signed, damp but upright — <em>The Bureau, Halifax, 1961</em></span>
+          <span>Ratified 7 / 7 · Appeals pending</span>
+        </div>
+      </div>
+
+      <aside class="sounding" aria-hidden="true">
+        <div class="sounding" style="position:static;padding-top:0">
+          <span class="sounding__label">Sounding</span>
+          <div class="sounding__track"><i class="sounding__fill" id="soundingFill"></i><i class="sounding__marker" id="soundingMarker"></i></div>
+          <div class="sounding__meta"><b id="soundingDepth">− 1,240 m</b><span>Depth below hull</span></div>
+          <p class="sounding__note">Scroll slowly. The pressure is doing the reading.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="register" id="register">
+      <div class="register__head reveal">
+        <div>
+          <span class="eyebrow eyebrow--dark">04 — The Register</span>
+          <h2 class="register__title">Recently <em>recovered.</em></h2>
+        </div>
+        <p class="register__lede">Five entries from the ledger. Open a row to read what came up with it.</p>
+      </div>
+      <div class="ledger reveal" style="--d:.08s">
+        <div class="ledger__head" aria-hidden="true">
+          <span>No.</span><span>Year</span><span>Recovery</span><span>Depth</span><span>Status</span><span></span>
+        </div>
+        <ul class="ledger__list">
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" id="regbtn-1" aria-expanded="false" aria-controls="reg-1">
+              <span class="ledger__no">01</span><span class="ledger__year">1962</span><span class="ledger__name">The Ardent Bell</span><span class="ledger__depth">214 m</span><span class="ledger__status">Returned</span><span class="ledger__plus" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="reg-1" role="region" aria-labelledby="regbtn-1"><div><p>Rung once on the way up. It now rings every Christmas Eve at St. Agnes, <strong>whether the sexton is ready or not.</strong> The rope was replaced. The bell was not.</p></div></div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" id="regbtn-2" aria-expanded="false" aria-controls="reg-2">
+              <span class="ledger__no">02</span><span class="ledger__year">1978</span><span class="ledger__name">Payroll of the SS Ought</span><span class="ledger__depth">1,090 m</span><span class="ledger__status">Archived</span><span class="ledger__plus" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="reg-2" role="region" aria-labelledby="regbtn-2"><div><p>Forty-two brass tokens, one IOU, and a handwritten apology from the purser. <strong>The tokens are on display.</strong> The apology is still being processed.</p></div></div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" id="regbtn-3" aria-expanded="false" aria-controls="reg-3">
+              <span class="ledger__no">03</span><span class="ledger__year">2004</span><span class="ledger__name">A Complete Set of Wedding Rings</span><span class="ledger__depth">86 m</span><span class="ledger__status">Returned</span><span class="ledger__plus" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="reg-3" role="region" aria-labelledby="regbtn-3"><div><p>Found in a tackle box sixteen years after the wreck. The widow had remarried and <strong>kept the rings as a paperweight.</strong> Everyone got something.</p></div></div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" id="regbtn-4" aria-expanded="false" aria-controls="reg-4">
+              <span class="ledger__no">04</span><span class="ledger__year">2021</span><span class="ledger__name">Unlabeled Crate, Contents Unknown</span><span class="ledger__depth">3,402 m</span><span class="ledger__status">Under review</span><span class="ledger__plus" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="reg-4" role="region" aria-labelledby="regbtn-4"><div><p>Six hundred identical left shoes and one right one. We have stopped asking questions. <strong>The right one is in a display case.</strong> The left ones are available in bulk.</p></div></div>
+          </li>
+          <li class="ledger__item">
+            <button class="ledger__row" type="button" id="regbtn-5" aria-expanded="false" aria-controls="reg-5">
+              <span class="ledger__no">05</span><span class="ledger__year">2025</span><span class="ledger__name">The Keeper’s Last Broadcast</span><span class="ledger__depth">61 m</span><span class="ledger__status ledger__status--live">Playing</span><span class="ledger__plus" aria-hidden="true"></span>
+            </button>
+            <div class="ledger__detail" id="reg-5" role="region" aria-labelledby="regbtn-5"><div><p>A cassette, still warm, eleven minutes of a man describing the weather. <strong>It is on repeat in our reception.</strong> Visitors tend to stay longer than they meant to.</p></div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER / MANIFEST
+     ============================================================ -->
+<footer class="footer" id="manifest">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="reveal">
+        <span class="footer__kicker">The Manifest — one dispatch a month</span>
+        <h2 class="footer__title">Something sunk?<br><em>We’re listening.</em></h2>
+        <p class="footer__sub">Wrecks, recoveries, and a few things we probably shouldn’t have brought up. One email a month, written by whoever is driest. No spam — we know where you moor.</p>
+      </div>
+      <form class="manifest reveal" id="manifestForm" style="--d:.1s" novalidate>
+        <div class="manifest__label"><span>Join the manifest</span><span>Est. 1961 · Still afloat</span></div>
+        <div class="manifest__field">
+          <label class="sr-only" for="manifestEmail">Your email address</label>
+          <input class="manifest__input" id="manifestEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@somewhere.dry" aria-describedby="manifestMsg" required>
+          <button class="manifest__submit" id="manifestSubmit" type="submit"><span id="manifestBtnText">Sign the manifest</span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="manifest__msg" id="manifestMsg" role="status" aria-live="polite">No stamps required. Unsubscribe whenever the tide turns.</p>
+        <p class="manifest__note">By subscribing you agree to receive occasional correspondence and one (1) strong opinion about barnacles.</p>
+      </form>
+    </div>
+
+    <div class="footer__wordmark" aria-hidden="true">
+      <svg viewBox="0 0 1320 160" preserveAspectRatio="xMidYMid meet">
+        <text x="0" y="136" font-size="158" textLength="1320" lengthAdjust="spacingAndGlyphs">MORSE &amp; MANTLE</text>
+      </svg>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <h3>Walk the deck</h3>
+        <ul>
+          <li><a href="#run">The Run</a></li>
+          <li><a href="#craft">The Craft</a></li>
+          <li><a href="#articles">Ship’s Articles</a></li>
+          <li><a href="#register">The Register</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>The office</h3>
+        <p>Pier Nine, Half-Moon Wharf<br>Halifax, Nova Scotia B3J 0A1</p>
+        <p>VHF Channel 16 — we’re listening.<br>hello@morseandmantle.example</p>
+      </div>
+      <div class="footer__col">
+        <h3>Hours</h3>
+        <p>Mon–Fri · 08:00–17:00 AT<br>Emergencies · 24 / 7 / tide permitting<br>Lunch · non-negotiable</p>
+      </div>
+      <div class="footer__col">
+        <h3>Fine print</h3>
+        <p>Licence 004-B. Insured to 11,000 metres, in theory. All wrecks reserved. Nothing on this page is salvageable except the advice.</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Morse &amp; Mantle Salvage Syndicate · All wrecks reserved · No fish were consulted</span>
+      <a href="#top">Back to surface <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     Utilities
+     ============================================================ */
+  document.documentElement.classList.add('js');
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const randInt = (a, b) => Math.floor(rand(a, b + 1));
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+  const TAU = Math.PI * 2;
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const store = {
+    get(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (err) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, String(value)); } catch (err) { /* private mode, carry on */ }
+    }
+  };
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  /* ============================================================
+     Sound — everything synthesised, nothing loaded
+     ============================================================ */
+  const Sound = (() => {
+    let ctx = null;
+    let master = null;
+    let noiseBuf = null;
+    let ambientGain = null;
+    let enabled = store.get('mm_sound_v1', 'on') !== 'off';
+    const VOL = 0.62;
+
+    function init() {
+      if (ctx) return true;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try { ctx = new AC(); } catch (err) { return false; }
+      master = ctx.createGain();
+      master.gain.value = enabled ? VOL : 0;
+      if (ctx.createDynamicsCompressor) {
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18; comp.knee.value = 22; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.22;
+        master.connect(comp); comp.connect(ctx.destination);
+      } else {
+        master.connect(ctx.destination);
+      }
+      const len = Math.floor(ctx.sampleRate * 1.2);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+      ambientGain = ctx.createGain();
+      ambientGain.gain.value = 0;
+      ambientGain.connect(master);
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'lowpass'; filt.frequency.value = 150; filt.Q.value = 1.1;
+      filt.connect(ambientGain);
+      [[55, 0.55, 'sine'], [82.41, 0.15, 'triangle'], [110.5, 0.06, 'sine']].forEach(([f, g, type]) => {
+        const o = ctx.createOscillator(); o.type = type; o.frequency.value = f;
+        const og = ctx.createGain(); og.gain.value = g;
+        o.connect(og); og.connect(filt); o.start();
+      });
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.13;
+      const lfoGain = ctx.createGain(); lfoGain.gain.value = 26;
+      lfo.connect(lfoGain); lfoGain.connect(filt.frequency); lfo.start();
+      return true;
+    }
+
+    function unlock() {
+      if (!init()) return;
+      if (ctx.state === 'suspended') {
+        const p = ctx.resume();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    }
+
+    function tone(freq, dur, opts) {
+      if (!ctx || !enabled) return;
+      const o = opts || {};
+      const type = o.type || 'sine';
+      const vol = o.vol === undefined ? 0.12 : o.vol;
+      const delay = o.delay || 0;
+      const attack = Math.min(o.attack || 0.006, dur * 0.5);
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(20, freq), t0);
+      if (o.slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.slideTo), t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(master);
+      osc.start(t0); osc.stop(t0 + dur + 0.06);
+      osc.onended = () => { try { g.disconnect(); } catch (err) {} };
+    }
+
+    function noise(dur, vol, opts) {
+      if (!ctx || !enabled || !noiseBuf) return;
+      const o = opts || {};
+      const t0 = ctx.currentTime + (o.delay || 0);
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      const f = ctx.createBiquadFilter();
+      f.type = o.type || 'lowpass';
+      f.Q.value = o.q === undefined ? 0.8 : o.q;
+      f.frequency.setValueAtTime(o.freq || 700, t0);
+      if (o.slideTo) f.frequency.exponentialRampToValueAtTime(Math.max(30, o.slideTo), t0 + dur);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(t0, Math.random() * 0.3, dur + 0.04);
+      src.stop(t0 + dur + 0.06);
+      src.onended = () => { try { g.disconnect(); } catch (err) {} };
+    }
+
+    function setOn(flag) {
+      enabled = !!flag;
+      store.set('mm_sound_v1', enabled ? 'on' : 'off');
+      if (ctx && master) {
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setTargetAtTime(enabled ? VOL : 0, t, 0.025);
+      }
+    }
+
+    function ambient(flag) {
+      if (!ctx || !ambientGain) return;
+      const t = ctx.currentTime;
+      ambientGain.gain.cancelScheduledValues(t);
+      ambientGain.gain.setTargetAtTime(flag ? 0.055 : 0, t, 0.5);
+    }
+
+    return {
+      unlock,
+      isOn: () => enabled,
+      setOn,
+      toggle: () => setOn(!enabled),
+      ambient,
+      tap() { tone(520, 0.055, { type: 'triangle', vol: 0.07, slideTo: 420 }); },
+      deny() { tone(150, 0.09, { type: 'square', vol: 0.032, slideTo: 110 }); },
+      start() {
+        tone(110, 0.42, { type: 'sine', vol: 0.2, slideTo: 68 });
+        tone(523.25, 0.16, { type: 'triangle', vol: 0.07, slideTo: 783.99, delay: 0.07 });
+        noise(0.55, 0.05, { freq: 300, slideTo: 1400, type: 'bandpass', q: 0.7, delay: 0.02 });
+      },
+      ping() {
+        tone(920, 0.58, { type: 'sine', vol: 0.15, slideTo: 320 });
+        tone(920, 0.36, { type: 'sine', vol: 0.045, slideTo: 460, delay: 0.15 });
+        tone(82, 0.3, { type: 'sine', vol: 0.18, slideTo: 46 });
+      },
+      pickup(kind, combo) {
+        const notes = [392, 440, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880];
+        const n = notes[clamp(combo - 1, 0, notes.length - 1)];
+        if (kind === 'bottle') {
+          tone(n * 1.5, 0.26, { type: 'sine', vol: 0.11 });
+          tone(n * 2.25, 0.2, { type: 'sine', vol: 0.04, delay: 0.05 });
+        } else if (kind === 'blackbox') {
+          tone(587.33, 0.16, { type: 'triangle', vol: 0.12 });
+          tone(880, 0.2, { type: 'sine', vol: 0.09, delay: 0.09 });
+          tone(1174.66, 0.32, { type: 'sine', vol: 0.055, delay: 0.18 });
+        } else {
+          tone(n, 0.15, { type: 'triangle', vol: 0.11 });
+          tone(n * 2, 0.09, { type: 'sine', vol: 0.032, delay: 0.012 });
+        }
+      },
+      hit() {
+        noise(0.32, 0.26, { freq: 520, slideTo: 120 });
+        tone(126, 0.36, { type: 'sine', vol: 0.3, slideTo: 42 });
+        tone(58, 0.24, { type: 'triangle', vol: 0.12 });
+      },
+      zone() {
+        tone(65, 0.9, { type: 'sine', vol: 0.2 });
+        tone(130.8, 0.65, { type: 'triangle', vol: 0.05, delay: 0.04 });
+        tone(440, 0.55, { type: 'sine', vol: 0.035, slideTo: 880, delay: 0.08 });
+      },
+      over() {
+        [329.63, 261.63, 196, 146.83].forEach((f, i) => tone(f, 0.42, { type: 'triangle', vol: 0.11, delay: i * 0.17, slideTo: f * 0.9 }));
+        tone(55, 0.9, { type: 'sine', vol: 0.18, delay: 0.18 });
+      },
+      record() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.24, { type: 'triangle', vol: 0.09, delay: i * 0.1 }));
+      }
+    };
+  })();
+
+  /* ============================================================
+     Page chrome — clock, sound switch, scroll, reveal
+     ============================================================ */
+  const utcClock = $('#utcClock');
+  function paintClock() {
+    if (utcClock) utcClock.textContent = new Date().toISOString().slice(11, 19);
+  }
+  paintClock();
+  setInterval(paintClock, 1000);
+
+  const soundToggle = $('#soundToggle');
+  const soundText = $('#soundText');
+  function paintSound() {
+    if (!soundToggle) return;
+    const on = Sound.isOn();
+    soundToggle.setAttribute('aria-checked', String(on));
+    soundToggle.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+    soundToggle.classList.toggle('is-muted', !on);
+    if (soundText) soundText.textContent = on ? 'SOUND ON' : 'SOUND OFF';
+  }
+  paintSound();
+  if (soundToggle) {
+    soundToggle.addEventListener('click', () => {
+      Sound.unlock();
+      Sound.setOn(!Sound.isOn());
+      if (Sound.isOn()) Sound.tap();
+      paintSound();
+    });
+  }
+  const unlockAudio = () => Sound.unlock();
+  window.addEventListener('pointerdown', unlockAudio, { once: true, capture: true, passive: true });
+  window.addEventListener('keydown', unlockAudio, { once: true, capture: true });
+
+  const nav = $('#nav');
+  const scrollLine = $('#scrollLine');
+  const navLinks = $$('.nav__link');
+  const navSections = ['run', 'craft', 'articles', 'register'].map(id => ({ id, el: document.getElementById(id) }));
+  const soundingFill = $('#soundingFill');
+  const soundingMarker = $('#soundingMarker');
+  const soundingDepth = $('#soundingDepth');
+  const rulesEl = $('#rules');
+  let scrollQueued = false;
+
+  function onScroll() {
+    scrollQueued = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollLine) scrollLine.style.transform = `scaleX(${clamp(y / max, 0, 1).toFixed(4)})`;
+    if (nav) nav.classList.toggle('is-scrolled', y > 8);
+
+    const probe = y + window.innerHeight * 0.36 + 80;
+    let active = '';
+    for (const s of navSections) {
+      if (s.el && s.el.getBoundingClientRect().top + y <= probe) active = s.id;
+    }
+    navLinks.forEach(a => {
+      const on = a.dataset.nav === active;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+
+    if (rulesEl && soundingFill && soundingMarker && soundingDepth) {
+      const r = rulesEl.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.55;
+      let p = total > 0 ? (window.innerHeight * 0.6 - r.top) / total : (r.top < window.innerHeight * 0.5 ? 1 : 0);
+      p = clamp(p, 0, 1);
+      const depth = Math.round((1240 + p * 9680) / 10) * 10;
+      soundingFill.style.transform = `scaleY(${p.toFixed(4)})`;
+      soundingMarker.style.top = `${(p * 100).toFixed(2)}%`;
+      soundingDepth.textContent = `− ${depth.toLocaleString('en-US')} m`;
+    }
+  }
+  function requestScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(onScroll);
+  }
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  onScroll();
+
+  const revealEls = $$('.reveal');
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  } else {
+    const revIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(el => revIO.observe(el));
+  }
+
+  /* ============================================================
+     Department tabs
+     ============================================================ */
+  const tabs = $$('.tab');
+  function selectTab(index, moveFocus) {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) {
+        panel.hidden = !on;
+        panel.classList.toggle('is-active', on);
+        if (on) {
+          panel.style.animation = 'none';
+          void panel.offsetWidth;
+          panel.style.animation = '';
+        }
+      }
+      if (on && moveFocus) tab.focus();
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      if (tab.getAttribute('aria-selected') !== 'true') { selectTab(i, false); Sound.tap(); }
+    });
+    tab.addEventListener('keydown', e => {
+      let next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); selectTab(next, true); Sound.tap(); }
+    });
+  });
+
+  /* ============================================================
+     Register ledger accordion
+     ============================================================ */
+  const ledgerItems = $$('.ledger__item');
+  ledgerItems.forEach(item => {
+    const btn = $('.ledger__row', item);
+    const detail = $('.ledger__detail', item);
+    if (!btn || !detail) return;
+    detail.setAttribute('aria-hidden', 'true');
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      ledgerItems.forEach(other => {
+        if (other === item) return;
+        const ob = $('.ledger__row', other);
+        const od = $('.ledger__detail', other);
+        other.classList.remove('is-open');
+        if (ob) ob.setAttribute('aria-expanded', 'false');
+        if (od) od.setAttribute('aria-hidden', 'true');
+      });
+      item.classList.toggle('is-open', !wasOpen);
+      btn.setAttribute('aria-expanded', String(!wasOpen));
+      detail.setAttribute('aria-hidden', String(wasOpen));
+      Sound.tap();
+    });
+  });
+
+  /* ============================================================
+     Manifest form
+     ============================================================ */
+  const manifestForm = $('#manifestForm');
+  if (manifestForm) {
+    const emailInput = $('#manifestEmail');
+    const msg = $('#manifestMsg');
+    const submitBtn = $('#manifestSubmit');
+    const btnText = $('#manifestBtnText');
+    const msgDefault = msg ? msg.textContent : '';
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    let done = false;
+
+    const setMessage = (text, cls) => {
+      if (msg) msg.textContent = text;
+      manifestForm.classList.remove('is-error', 'is-ok');
+      if (cls) manifestForm.classList.add(cls);
+    };
+    const retrigger = () => {
+      manifestForm.classList.remove('is-error');
+      void manifestForm.offsetWidth;
+      manifestForm.classList.add('is-error');
+    };
+
+    manifestForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (done) return;
+      const val = (emailInput.value || '').trim();
+      if (!val) {
+        setMessage('The page is blank. Even the sea needs coordinates — try an email address.', 'error');
+        retrigger();
+        emailInput.focus();
+        Sound.deny();
+        return;
+      }
+      if (!emailRe.test(val)) {
+        setMessage('That address won’t float. Check it and try again — e.g. you@somewhere.dry.', 'error');
+        retrigger();
+        emailInput.focus();
+        Sound.deny();
+        return;
+      }
+      done = true;
+      let hash = 0;
+      for (let i = 0; i < val.length; i++) hash = (hash * 31 + val.charCodeAt(i)) >>> 0;
+      const num = String(1000 + ((hash + Math.floor(Math.random() * 900) + new Date().getFullYear()) % 9000)).padStart(4, '0');
+      emailInput.disabled = true;
+      submitBtn.disabled = true;
+      if (btnText) btnText.textContent = 'Aboard';
+      submitBtn.setAttribute('aria-label', 'Manifest signed');
+      setMessage(`Manifest No. ${num} signed. You’re aboard — the first dispatch arrives with the next spring tide.`, 'ok');
+      Sound.pickup('bottle', 8);
+    });
+
+    emailInput.addEventListener('input', () => {
+      if (!done && manifestForm.classList.contains('is-error')) {
+        manifestForm.classList.remove('is-error');
+        if (msg) msg.textContent = msgDefault;
+      }
+    });
+  }
+
+  /* ============================================================
+     THE NARROWS — playable salvage run
+     ============================================================ */
+  (function initGame() {
+    const stage = $('#stage');
+    const canvas = $('#game');
+    if (!stage || !canvas) return;
+    const ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    const heroPlay = $('#heroPlay');
+    if (!ctx) {
+      if (heroPlay) heroPlay.hidden = true;
+      const sb = $('#startBtn');
+      if (sb) { sb.disabled = true; const sp = sb.querySelector('span'); if (sp) sp.textContent = 'Canvas unavailable'; }
+      return;
+    }
+    let ctx2d = ctx;
+
+    const consoleEl = $('#console');
+    const hudScore = $('#hudScore'), hudCombo = $('#hudCombo'), comboCell = $('#comboCell'), comboBar = $('#comboBar');
+    const hudDepth = $('#hudDepth'), hudHull = $('#hudHull'), hudZone = $('#hudZone');
+    const hullPips = $$('i', hudHull);
+    const pulseBtn = $('#pulseBtn'), pauseBtn = $('#pauseBtn'), zoneBanner = $('#zoneBanner');
+    const screens = { start: $('#screenStart'), pause: $('#screenPause'), over: $('#screenOver') };
+    const startBtn = $('#startBtn'), resumeBtn = $('#resumeBtn'), againBtn = $('#againBtn');
+    const startBest = $('#startBest'), footBest = $('#footBest'), footBestMeta = $('#footBestMeta');
+    const overTitle = $('#overTitle'), overQuip = $('#overQuip'), overScore = $('#overScore'), overDepth = $('#overDepth');
+    const overChain = $('#overChain'), overBest = $('#overBest'), newBestEl = $('#newBest');
+    const liveStatus = $('#liveStatus');
+
+    /* ---------- constants ---------- */
+    const COMBO_TIME = 5;
+    const MAX_HULL = 3;
+    const LANES = 6;
+    const ZONE_AT = [0, 20, 42, 68, 100];
+    const MOVE_CODES = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'];
+    const CARGO = {
+      crate: { points: 100, r: 15, charge: 8, colors: ['#FFD08A', '#E3B04F', '#F3ECDC'], pop: '#FFE0A6', flash: '#DDF4EC' },
+      bottle: { points: 250, r: 14, charge: 16, colors: ['#A8F0DD', '#F3ECDC', '#6FD6C1'], pop: '#B9F6E6', flash: '#A7EBDA' },
+      blackbox: { points: 500, r: 16, charge: 26, colors: ['#FF7A45', '#FFD08A', '#F3ECDC'], pop: '#FFB07A', flash: '#FF9B6E' }
+    };
+    const ZONE_DEFS = [
+      { name: 'THE SHALLOWS', top: '#0D4B49', bottom: '#072B31', far: '#0B4240', near: '#082F35', accent: '#FFC06A', dot: '#DDF3E7', ray: '255,225,175', rayA: 0.16 },
+      { name: 'TWILIGHT DRIFT', top: '#0B3A44', bottom: '#061F2A', far: '#0C3842', near: '#07242F', accent: '#EAB26C', dot: '#C8E8DF', ray: '200,228,212', rayA: 0.11 },
+      { name: 'THE NARROWS', top: '#082F3C', bottom: '#051722', far: '#0B303D', near: '#061A25', accent: '#FF6B3F', dot: '#B5E8DF', ray: '140,214,208', rayA: 0.08 },
+      { name: 'MIDNIGHT FISSURE', top: '#061D2B', bottom: '#030C15', far: '#092331', near: '#04131E', accent: '#8CE3CD', dot: '#8CE3CD', ray: '100,185,195', rayA: 0.055 },
+      { name: 'THE UNMADE', top: '#0B0D19', bottom: '#020307', far: '#121627', near: '#080A13', accent: '#FF4B1F', dot: '#D7C8FF', ray: '130,130,210', rayA: 0.035 }
+    ];
+    const PAL_KEYS = ['top', 'bottom', 'far', 'near', 'accent', 'dot'];
+    const PALS = ZONE_DEFS.map(z => {
+      const p = { ray: z.ray, rayA: z.rayA };
+      PAL_KEYS.forEach(k => { p[k] = hexToRgb(z[k]); });
+      return p;
+    });
+    function makePal(index) {
+      const src = PALS[index], p = { ray: src.ray, rayA: src.rayA };
+      PAL_KEYS.forEach(k => { p[k] = src[k].slice(); });
+      return p;
+    }
+
+    /* ---------- state ---------- */
+    let W = 0, H = 0, DPR = 1, S = 1;
+    let entities = [], particles = [], popups = [], pulses = [];
+    const keys = new Set();
+    let best = parseInt(store.get('mm_best_v1', '0'), 10);
+    if (!Number.isFinite(best) || best < 0) best = 0;
+    let bestDepth = parseInt(store.get('mm_best_depth_v1', '0'), 10);
+    if (!Number.isFinite(bestDepth) || bestDepth < 0) bestDepth = 0;
+
+    const state = {
+      mode: 'idle', elapsed: 0, idleT: 0, depth: 120, score: 0, combo: 0, comboTimer: 0, maxMult: 1,
+      hull: MAX_HULL, items: 0, zone: 0, charge: 100, spawnTimer: 0.9, sinceBlackbox: 0,
+      invuln: 0, dying: 0, hitStop: 0, shake: 0, flash: 0, flashColor: '#FF4B1F',
+      newBest: false, scroll: 0, bubbleTimer: 0, rippleTimer: 0.6, palTarget: 0, renderTime: performance.now() / 1000
+    };
+    const player = { x: 0, y: 0, vx: 0, vy: 0, rot: 0, target: null, showReticle: false, activeTouch: null };
+    let curPal = makePal(0);
+    let glows = {};
+    let vignette = null;
+    const plankton = [];
+    let zoneTimer = 0;
+    let onScreen = false;
+    let gameSeen = false;
+    let lastTime = performance.now();
+    const hudCache = { score: '', mult: -1, hot: null, comboRatio: -1, depth: '', hull: -1, charge: -1, ready: null, zone: -1 };
+
+    for (let i = 0; i < 46; i++) {
+      plankton.push({ x: Math.random(), y: Math.random(), z: rand(0.25, 0.85), r: rand(0.75, 2.15), ph: rand(0, TAU), speed: rand(0.45, 1.1) });
+    }
+
+    /* ---------- small helpers ---------- */
+    const multiplierFor = combo => Math.min(8, 1 + Math.floor(combo / 4));
+    const rgbOf = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+    const rgbaOf = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+    function zoneFor(t) {
+      let z = 0;
+      for (let i = 1; i < ZONE_AT.length; i++) if (t >= ZONE_AT[i]) z = i;
+      return z;
+    }
+    function laneY(lane) {
+      return H * (0.16 + ((lane + 0.5) / LANES) * 0.68);
+    }
+    function padX() { return 26 * S; }
+    function padY() { return 24 * S; }
+
+    /* ---------- canvas sizing & sprites ---------- */
+    function makeGlowSprite(rgb) {
+      const c = document.createElement('canvas');
+      c.width = c.height = 128;
+      const g = c.getContext('2d');
+      const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grd.addColorStop(0, `rgba(${rgb},0.95)`);
+      grd.addColorStop(0.32, `rgba(${rgb},0.42)`);
+      grd.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 128, 128);
+      return c;
+    }
+    function buildSprites() {
+      glows = {
+        cream: makeGlowSprite('255,232,185'),
+        orange: makeGlowSprite('255,105,55'),
+        teal: makeGlowSprite('135,235,210'),
+        red: makeGlowSprite('255,75,50')
+      };
+    }
+    function buildVignette() {
+      vignette = document.createElement('canvas');
+      vignette.width = Math.max(1, W);
+      vignette.height = Math.max(1, H);
+      const g = vignette.getContext('2d');
+      let grd = g.createRadialGradient(W * 0.5, H * 0.46, Math.min(W, H) * 0.26, W * 0.5, H * 0.48, Math.max(W, H) * 0.74);
+      grd.addColorStop(0, 'rgba(2,9,12,0)');
+      grd.addColorStop(0.62, 'rgba(2,9,12,0.22)');
+      grd.addColorStop(1, 'rgba(2,7,10,0.64)');
+      g.fillStyle = grd; g.fillRect(0, 0, W, H);
+      grd = g.createLinearGradient(0, 0, 0, H * 0.24);
+      grd.addColorStop(0, 'rgba(2,9,12,0.42)'); grd.addColorStop(1, 'rgba(2,9,12,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, W, H * 0.24);
+      grd = g.createLinearGradient(0, H * 0.78, 0, H);
+      grd.addColorStop(0, 'rgba(2,9,12,0)'); grd.addColorStop(1, 'rgba(2,9,12,0.36)');
+      g.fillStyle = grd; g.fillRect(0, H * 0.78, W, H * 0.22);
+    }
+    function clampPlayerToBounds() {
+      player.x = clamp(player.x, padX(), W - padX());
+      player.y = clamp(player.y, padY(), H - padY());
+    }
+    function resizeCanvas() {
+      const rect = stage.getBoundingClientRect();
+      const nw = Math.round(rect.width), nh = Math.round(rect.height);
+      if (nw < 40 || nh < 40) return;
+      const oldW = W, oldH = H;
+      W = nw; H = nh;
+      // crisp on high-DPI displays, but cap the backing store at ~2.2 megapixels so large canvases stay at 60fps
+      const rawDPR = Math.min(window.devicePixelRatio || 1, 2);
+      DPR = Math.max(1, Math.min(rawDPR, Math.sqrt(2200000 / Math.max(1, W * H))));
+      canvas.width = Math.max(1, Math.round(W * DPR));
+      canvas.height = Math.max(1, Math.round(H * DPR));
+      S = clamp(Math.min(W / 860, H / 520), 0.74, 1.35);
+      if (oldW > 40 && oldH > 40) {
+        const rx = W / oldW, ry = H / oldH;
+        player.x *= rx; player.y *= ry;
+        if (player.target) { player.target.x *= rx; player.target.y *= ry; }
+        for (const e of entities) { e.x *= rx; e.baseY *= ry; e.y *= ry; e.offY *= ry; }
+        for (const p of pulses) { p.x *= rx; p.y *= ry; }
+        for (const p of popups) { p.x *= rx; p.y *= ry; }
+      }
+      if (state.mode === 'idle') { player.x = W * 0.76; player.y = H * 0.54; }
+      else clampPlayerToBounds();
+      buildSprites();
+      buildVignette();
+      ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (state.mode === 'paused') render();
+    }
+
+    /* ---------- best / hud ---------- */
+    function paintBest() {
+      const padded = String(best).padStart(6, '0');
+      if (startBest) startBest.textContent = padded;
+      if (footBest) footBest.textContent = padded;
+      if (footBestMeta) footBestMeta.textContent = best > 0 ? `DEEPEST ${bestDepth.toLocaleString('en-US')} M` : 'NO DIVES ON RECORD';
+    }
+    function paintHUD(force) {
+      const scoreStr = String(state.score).padStart(6, '0');
+      if (force || scoreStr !== hudCache.score) { hudScore.textContent = scoreStr; hudCache.score = scoreStr; }
+      const mult = multiplierFor(state.combo);
+      if (force || mult !== hudCache.mult) { hudCombo.textContent = '×' + mult; hudCache.mult = mult; }
+      const hot = mult > 1;
+      if (force || hot !== hudCache.hot) { comboCell.classList.toggle('is-hot', hot); hudCache.hot = hot; }
+      const ratio = state.combo > 0 ? clamp(state.comboTimer / COMBO_TIME, 0, 1) : 0;
+      if (force || Math.abs(ratio - hudCache.comboRatio) > 0.005) {
+        comboBar.style.transform = `scaleX(${ratio.toFixed(3)})`;
+        hudCache.comboRatio = ratio;
+      }
+      const depthStr = String(Math.floor(state.depth)).padStart(4, '0') + ' m';
+      if (force || depthStr !== hudCache.depth) { hudDepth.textContent = depthStr; hudCache.depth = depthStr; }
+      if (force || state.hull !== hudCache.hull) {
+        hullPips.forEach((pip, i) => pip.classList.toggle('is-lost', i >= state.hull));
+        hudHull.classList.toggle('is-critical', state.hull === 1);
+        hudHull.setAttribute('aria-label', `Hull: ${state.hull} of ${MAX_HULL}`);
+        hudCache.hull = state.hull;
+      }
+      const chargeInt = Math.floor(state.charge);
+      const ready = chargeInt >= 100 && state.mode === 'playing' && state.dying <= 0;
+      if (force || chargeInt !== hudCache.charge || ready !== hudCache.ready) {
+        pulseBtn.style.setProperty('--charge', String(chargeInt));
+        pulseBtn.disabled = !ready;
+        pulseBtn.classList.toggle('is-ready', ready);
+        pulseBtn.setAttribute('aria-disabled', String(!ready));
+        hudCache.charge = chargeInt;
+        hudCache.ready = ready;
+      }
+      if (force || state.zone !== hudCache.zone) { hudZone.textContent = ZONE_DEFS[state.zone].name; hudCache.zone = state.zone; }
+    }
+
+    /* ---------- screens & controls ---------- */
+    function showScreen(name) {
+      Object.keys(screens).forEach(key => {
+        const el = screens[key];
+        if (!el) return;
+        const on = key === name;
+        if (on) {
+          el.hidden = false;
+          el.classList.remove('is-active');
+          void el.offsetWidth;
+          el.classList.add('is-active');
+        } else {
+          el.hidden = true;
+          el.classList.remove('is-active');
+        }
+      });
+    }
+    function syncControls() {
+      const playing = state.mode === 'playing';
+      pauseBtn.disabled = !playing;
+      canvas.tabIndex = playing ? 0 : -1;
+    }
+
+    /* ---------- particles & effects ---------- */
+    function addParticle(p) {
+      if (particles.length > 340) particles.shift();
+      particles.push(p);
+    }
+    function emitBurst(x, y, colors, count, speed) {
+      if (REDUCED) count = Math.ceil(count * 0.45);
+      for (let i = 0; i < count; i++) {
+        const a = rand(0, TAU), v = rand(speed * 0.22, speed);
+        addParticle({
+          type: Math.random() < 0.3 ? 'spark' : 'dot', x, y,
+          vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          t: 0, dur: rand(0.32, 0.78), size: rand(1.6, 3.5) * S,
+          color: colors[i % colors.length], drag: rand(2.4, 3.8), grav: rand(20, 70) * S, grow: 0
+        });
+      }
+      addParticle({ type: 'ring', x, y, vx: 0, vy: 0, t: 0, dur: 0.42, size: 6 * S, color: colors[0], drag: 0, grav: 0, grow: 170 * S });
+    }
+    function emitBubble() {
+      const ca = Math.cos(player.rot), sa = Math.sin(player.rot);
+      const bx = player.x - 27 * S * ca;
+      const by = player.y - 27 * S * sa + rand(-3, 3) * S;
+      addParticle({
+        type: 'bubble', x: bx, y: by,
+        vx: -rand(12, 38) * S - (state.mode === 'idle' ? W * 0.055 : 0),
+        vy: rand(-34, -12) * S, t: 0, dur: rand(0.9, 1.7), size: rand(1.4, 3.2) * S,
+        color: '#DDF3E7', drag: 0.7, grav: -24 * S, grow: rand(0, 2.2) * S
+      });
+    }
+    function updateEffects(dt) {
+      for (const p of particles) {
+        p.t += dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.drag) { const d = Math.max(0, 1 - p.drag * dt); p.vx *= d; p.vy *= d; }
+        if (p.grav) p.vy += p.grav * dt;
+        if (p.grow) p.size += p.grow * dt;
+      }
+      if (particles.length) particles = particles.filter(p => p.t < p.dur);
+      for (const p of popups) { p.t += dt; p.y -= 34 * S * dt; }
+      if (popups.length) popups = popups.filter(p => p.t < p.dur);
+      for (const p of pulses) p.t += dt;
+      if (pulses.length) pulses = pulses.filter(p => p.t < p.dur);
+      if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 46);
+      if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 4.4);
+      const target = PALS[state.palTarget];
+      const k = REDUCED ? 1 : 1 - Math.exp(-dt * 1.15);
+      for (const key of PAL_KEYS) {
+        const a = curPal[key], b = target[key];
+        a[0] = lerp(a[0], b[0], k); a[1] = lerp(a[1], b[1], k); a[2] = lerp(a[2], b[2], k);
+      }
+      curPal.rayA = lerp(curPal.rayA, target.rayA, k);
+    }
+
+    /* ---------- spawning ---------- */
+    function spawnEntity(kind, y, xOverride) {
+      const isHaz = kind === 'mine' || kind === 'jelly';
+      const def = isHaz ? null : CARGO[kind];
+      entities.push({
+        kind, type: isHaz ? 'hazard' : 'cargo',
+        x: xOverride === undefined ? W + 46 * S : xOverride,
+        baseY: y, y,
+        r: isHaz ? (kind === 'mine' ? 18 : 16) : def.r,
+        phase: rand(0, TAU),
+        amp: kind === 'jelly' ? rand(9, 16) : kind === 'mine' ? rand(3, 6) : rand(2, 5),
+        age: 0, rot: 0, offY: 0, pushVx: 0, pushVy: 0, stun: 0, magnet: false, dead: false, spinDir: 1
+      });
+    }
+    function pickLanePair(minGap) {
+      for (let tries = 0; tries < 24; tries++) {
+        const a = randInt(0, LANES - 1), b = randInt(0, LANES - 1);
+        if (Math.abs(a - b) >= minGap) return [a, b];
+      }
+      return [0, 3];
+    }
+    function pickHazardLane() {
+      for (let tries = 0; tries < 12; tries++) {
+        const lane = randInt(0, LANES - 1), y = laneY(lane);
+        const clash = entities.some(e => e.type === 'hazard' && !e.dead && e.x > W - 190 * S && Math.abs(e.baseY - y) < 64 * S);
+        if (!clash) return lane;
+      }
+      return randInt(0, LANES - 1);
+    }
+    function chooseCargoKind(allowBox) {
+      if (allowBox && state.elapsed > 8 && state.sinceBlackbox > 22) return 'blackbox';
+      const r = Math.random();
+      if (allowBox && state.elapsed > 8 && r < 0.065) return 'blackbox';
+      if (state.elapsed > 3 && r < 0.32) return 'bottle';
+      return 'crate';
+    }
+    function spawnCargoPattern(count) {
+      const kind = chooseCargoKind(true);
+      const lanes = [randInt(0, LANES - 1)];
+      let guard = 0;
+      while (lanes.length < count && guard++ < 24) {
+        const l = randInt(0, LANES - 1);
+        if (!lanes.includes(l)) lanes.push(l);
+      }
+      lanes.sort((a, b) => a - b);
+      for (let i = 0; i < lanes.length; i++) {
+        spawnEntity(kind, laneY(lanes[i]), W + 46 * S + i * 66 * S);
+      }
+      if (kind === 'blackbox') state.sinceBlackbox = 0;
+    }
+    function spawnHazard(lane, x) {
+      const d = clamp(state.elapsed / 110, 0, 1);
+      const jellyChance = state.elapsed > 15 ? clamp(0.26 + 0.12 * d, 0, 0.45) : 0;
+      const kind = Math.random() < jellyChance ? 'jelly' : 'mine';
+      spawnEntity(kind, laneY(lane), x === undefined ? W + 50 * S : x);
+    }
+    function spawnWave() {
+      const d = clamp(state.elapsed / 110, 0, 1);
+      const cargoBias = lerp(0.66, 0.43, d);
+      const r = Math.random();
+      let interval = lerp(0.86, 0.47, d) * rand(0.86, 1.16);
+      if (r < cargoBias) {
+        let count = 1;
+        const cr = Math.random();
+        if (state.elapsed > 12 && cr < 0.13) count = 3;
+        else if (state.elapsed > 5 && cr < 0.4) count = 2;
+        spawnCargoPattern(count);
+        if (count > 1) interval *= 1 + 0.17 * (count - 1);
+      } else if (r < cargoBias + 0.11) {
+        const pair = pickLanePair(2);
+        const kind = chooseCargoKind(true);
+        spawnEntity(kind, laneY(pair[0]), W + 48 * S);
+        if (kind === 'blackbox') state.sinceBlackbox = 0;
+        spawnHazard(pair[1], W + 48 * S + 96 * S);
+        interval *= 1.1;
+      } else {
+        const count = state.elapsed > 22 && Math.random() < 0.32 ? 2 : 1;
+        if (count === 1) spawnHazard(pickHazardLane());
+        else {
+          const pair = pickLanePair(2);
+          spawnHazard(pair[0], W + 46 * S);
+          spawnHazard(pair[1], W + 46 * S + 86 * S);
+          interval *= 1.16;
+        }
+      }
+      state.spawnTimer = interval;
+    }
+    function seedRun() {
+      const lanes = [2, 3, 4];
+      const kinds = ['crate', 'crate', 'bottle'];
+      for (let i = 0; i < 3; i++) spawnEntity(kinds[i], laneY(lanes[i]), W * 0.70 + i * W * 0.15);
+      state.spawnTimer = 0.95;
+    }
+
+    /* ---------- gameplay ---------- */
+    function collect(e) {
+      if (e.dead) return;
+      e.dead = true;
+      const def = CARGO[e.kind];
+      state.combo++;
+      state.comboTimer = COMBO_TIME;
+      state.items++;
+      const mult = multiplierFor(state.combo);
+      state.maxMult = Math.max(state.maxMult, mult);
+      const pts = def.points * mult;
+      state.score += pts;
+      state.charge = Math.min(100, state.charge + def.charge);
+      state.flash = Math.max(state.flash, e.kind === 'blackbox' ? 0.17 : 0.045);
+      state.flashColor = def.flash;
+      Sound.pickup(e.kind, state.combo);
+      popups.push({ x: e.x, y: e.y - 12 * S, text: '+' + pts, sub: mult > 1 ? '×' + mult : '', color: def.pop, t: 0, dur: 0.92, big: e.kind === 'blackbox' });
+      emitBurst(e.x, e.y, def.colors, e.kind === 'blackbox' ? 20 : e.kind === 'bottle' ? 14 : 10, e.kind === 'blackbox' ? 230 * S : 160 * S);
+      if (e.kind === 'blackbox') pulses.push({ x: e.x, y: e.y, maxR: 92 * S, t: 0, dur: 0.55, soft: false, main: false });
+      paintHUD(true);
+    }
+
+    function hitHazard(e) {
+      if (state.mode !== 'playing' || state.invuln > 0 || state.dying > 0) return;
+      state.hull = Math.max(0, state.hull - 1);
+      state.combo = 0;
+      state.comboTimer = 0;
+      state.invuln = 1.7;
+      e.dead = true;
+      state.shake = Math.max(state.shake, REDUCED ? 4 : 15);
+      state.hitStop = 0.075;
+      state.flash = 0.7;
+      state.flashColor = '#FF4B1F';
+      Sound.hit();
+      emitBurst(e.x, e.y, ['#FF4B1F', '#FFD6A8', '#F3ECDC', '#6E9D95', '#FFB391'], 22, 250 * S);
+      popups.push({ x: player.x, y: player.y - 34 * S, text: '−1 HULL', sub: '', color: '#FFB391', t: 0, dur: 0.95, big: true });
+      if (state.hull <= 0) {
+        state.dying = 0.52;
+        state.invuln = 99;
+        state.shake = Math.max(state.shake, REDUCED ? 6 : 22);
+        state.flash = 0.86;
+        state.hitStop = 0.1;
+        player.target = null;
+        player.showReticle = false;
+        player.activeTouch = null;
+        keys.clear();
+        emitBurst(player.x, player.y, ['#FF4B1F', '#FFD6A8', '#F3ECDC', '#E3B04F', '#6E9D95'], 52, 400 * S);
+        pulses.push({ x: player.x, y: player.y, maxR: 150 * S, t: 0, dur: 0.8, soft: false, main: false });
+        Sound.over();
+        liveStatus.textContent = 'Hull breach. Dive ending.';
+      } else {
+        liveStatus.textContent = `Hull hit. ${state.hull} of ${MAX_HULL} hull points remaining.`;
+      }
+      paintHUD(true);
+    }
+
+    function checkCollisions() {
+      const pr = 16 * S;
+      for (const e of entities) {
+        if (e.dead) continue;
+        const dx = e.x - player.x, dy = e.y - player.y;
+        const d2 = dx * dx + dy * dy;
+        if (e.type === 'cargo') {
+          const rr = pr + e.r * S + (e.magnet ? 12 * S : 8 * S);
+          if (d2 <= rr * rr) collect(e);
+        } else if (e.stun <= 0 && state.invuln <= 0) {
+          const rr = pr * 0.78 + e.r * S * 0.76;
+          if (d2 <= rr * rr) hitHazard(e);
+        }
+      }
+    }
+
+    function firePulse() {
+      if (state.mode !== 'playing' || state.dying > 0) return;
+      if (state.charge < 100) {
+        Sound.deny();
+        pulseBtn.classList.remove('is-denied');
+        void pulseBtn.offsetWidth;
+        pulseBtn.classList.add('is-denied');
+        return;
+      }
+      state.charge = 0;
+      Sound.ping();
+      state.shake = Math.max(state.shake, REDUCED ? 1.5 : 5);
+      state.flash = Math.max(state.flash, 0.42);
+      state.flashColor = '#A9EDDB';
+      const maxR = 212 * S;
+      pulses.push({ x: player.x, y: player.y, maxR, t: 0, dur: 0.6, soft: false, main: true });
+      let stunned = 0, pulled = 0;
+      for (const e of entities) {
+        if (e.dead) continue;
+        const d = Math.hypot(e.x - player.x, e.y - player.y);
+        if (d > maxR + e.r * S) continue;
+        if (e.type === 'cargo') {
+          if (!e.magnet) {
+            e.magnet = true; pulled++;
+            emitBurst(e.x, e.y, ['#F3ECDC', '#FFD08A'], 4, 70 * S);
+          }
+        } else if (e.stun <= 0) {
+          e.stun = 1.9;
+          const ang = Math.atan2(e.y - player.y, e.x - player.x);
+          const f = 0.55 + 0.45 * (1 - d / (maxR + 1));
+          e.pushVx = Math.cos(ang) * 330 * S * f + 90 * S;
+          e.pushVy = Math.sin(ang) * 270 * S * f;
+          e.spinDir = Math.random() < 0.5 ? -1 : 1;
+          stunned++;
+          emitBurst(e.x, e.y, ['#FFD08A', '#F3ECDC'], 5, 120 * S);
+        }
+      }
+      pulseBtn.classList.remove('is-firing');
+      void pulseBtn.offsetWidth;
+      pulseBtn.classList.add('is-firing');
+      if (pulled + stunned > 0) {
+        popups.push({ x: player.x, y: player.y - 32 * S, text: pulled + stunned > 1 ? `PING ×${pulled + stunned}` : 'PING', sub: '', color: '#C8F6E8', t: 0, dur: 0.72, big: false });
+      }
+      paintHUD(true);
+    }
+
+    function updatePlayer(dt) {
+      const p = player;
+      const maxVX = Math.max(300, W * 0.84);
+      const maxVY = Math.max(280, H * 1.05);
+      let dvx = 0, dvy = 0;
+      if (p.target) {
+        const dx = p.target.x - p.x, dy = p.target.y - p.y;
+        const gain = 11.5;
+        dvx = dx * gain; dvy = dy * gain;
+        const nx = dvx / maxVX, ny = dvy / maxVY, m = Math.hypot(nx, ny);
+        if (m > 1) { dvx /= m; dvy /= m; }
+      } else {
+        let kx = (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0);
+        let ky = (keys.has('ArrowDown') || keys.has('KeyS') ? 1 : 0) - (keys.has('ArrowUp') || keys.has('KeyW') ? 1 : 0);
+        const mag = Math.hypot(kx, ky);
+        if (mag > 0) { kx /= mag; ky /= mag; }
+        dvx = kx * maxVX; dvy = ky * maxVY;
+      }
+      const k = 1 - Math.exp(-dt * (p.target ? 17 : 14));
+      p.vx = lerp(p.vx, dvx, k);
+      p.vy = lerp(p.vy, dvy, k);
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      const px = padX(), py = padY();
+      if (p.x < px) { p.x = px; if (p.vx < 0) p.vx = 0; }
+      if (p.x > W - px) { p.x = W - px; if (p.vx > 0) p.vx = 0; }
+      if (p.y < py) { p.y = py; if (p.vy < 0) p.vy = 0; }
+      if (p.y > H - py) { p.y = H - py; if (p.vy > 0) p.vy = 0; }
+      p.rot = lerp(p.rot, clamp(p.vy / maxVY, -1, 1) * 0.24 + clamp(p.vx / maxVX, -1, 1) * 0.04, 1 - Math.exp(-dt * 10));
+    }
+
+    function updateEntities(dt, speed) {
+      const top = 30 * S, bottom = H - 30 * S;
+      for (const e of entities) {
+        if (e.dead) continue;
+        e.age += dt;
+        if (e.magnet) {
+          const dx = player.x - e.x, dy = player.y - e.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const step = Math.min(dist, 980 * S * dt);
+          e.x += dx / dist * step; e.y += dy / dist * step;
+          e.rot = Math.sin(e.age * 10 + e.phase) * 0.35;
+          continue;
+        }
+        const factor = e.kind === 'jelly' ? 0.86 : e.kind === 'bottle' ? 0.94 : e.kind === 'blackbox' ? 0.9 : 1;
+        e.x -= speed * factor * dt;
+        if (e.pushVx || e.pushVy) {
+          e.x += e.pushVx * dt;
+          e.offY += e.pushVy * dt;
+          const decay = Math.exp(-dt * 3.2);
+          e.pushVx *= decay; e.pushVy *= decay;
+          if (Math.abs(e.pushVx) < 2) e.pushVx = 0;
+          if (Math.abs(e.pushVy) < 2) e.pushVy = 0;
+        }
+        if (e.stun > 0) e.stun -= dt;
+        let y = e.baseY + Math.sin(e.age * (e.kind === 'jelly' ? 1.75 : 1.9) + e.phase) * e.amp * S + e.offY;
+        if (e.type === 'hazard' && e.stun <= 0) y = clamp(y, top, bottom);
+        if (e.kind === 'jelly' && e.stun <= 0) e.x += Math.cos(e.age * 1.35 + e.phase) * speed * 0.16 * dt;
+        e.y = y;
+        if (e.type === 'hazard') {
+          if (e.stun > 0) e.rot += dt * 3.4 * e.spinDir;
+          else if (e.kind === 'mine') e.rot += dt * 0.35;
+        } else {
+          e.rot = Math.sin(e.age * 2.2 + e.phase) * (e.kind === 'blackbox' ? 0.08 : 0.24);
+        }
+      }
+      entities = entities.filter(e => !e.dead && e.x > -110 * S && e.y > -120 * S && e.y < H + 120 * S);
+    }
+
+    function enterZone(z) {
+      state.zone = z;
+      state.palTarget = z;
+      hudCache.zone = -1;
+      const name = ZONE_DEFS[z].name;
+      const strong = zoneBanner ? zoneBanner.querySelector('strong') : null;
+      if (strong) strong.textContent = name;
+      if (zoneBanner) {
+        zoneBanner.classList.remove('is-show');
+        void zoneBanner.offsetWidth;
+        zoneBanner.classList.add('is-show');
+        clearTimeout(zoneTimer);
+        zoneTimer = setTimeout(() => zoneBanner.classList.remove('is-show'), 2300);
+      }
+      Sound.zone();
+      state.flash = Math.max(state.flash, 0.18);
+      state.flashColor = '#CDEFE4';
+      liveStatus.textContent = `Entering ${name.toLowerCase()}.`;
+    }
+
+    function updateIdle(dt) {
+      state.idleT += dt;
+      const idleSpeed = W * 0.075;
+      state.scroll += idleSpeed * dt;
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        state.spawnTimer = rand(1.25, 2.1);
+        const pool = ['crate', 'bottle', 'crate', 'mine', 'crate', 'jelly', 'bottle', 'blackbox'];
+        spawnEntity(pool[randInt(0, pool.length - 1)], laneY(randInt(0, LANES - 1)), W + 52 * S);
+      }
+      for (const e of entities) {
+        if (e.dead) continue;
+        e.age += dt;
+        e.x -= idleSpeed * dt * (e.kind === 'jelly' ? 0.85 : 1);
+        e.y = e.baseY + Math.sin(e.age * 1.6 + e.phase) * e.amp * S * (e.kind === 'jelly' ? 1.8 : 1);
+        if (e.type === 'hazard') { if (e.kind === 'mine') e.rot += dt * 0.4; }
+        else e.rot = Math.sin(e.age * 2.2 + e.phase) * (e.kind === 'blackbox' ? 0.08 : 0.24);
+      }
+      entities = entities.filter(e => !e.dead && e.x > -90 * S);
+      player.x = W * 0.76;
+      player.y = H * 0.54 + Math.sin(state.idleT * 0.9) * 7 * S;
+      player.vx = 0; player.vy = 0; player.rot = 0;
+      state.rippleTimer -= dt;
+      if (state.rippleTimer <= 0) {
+        state.rippleTimer = 2.6;
+        pulses.push({ x: player.x, y: player.y, maxR: 126 * S, t: 0, dur: 2.6, soft: true });
+      }
+      state.bubbleTimer -= dt;
+      if (state.bubbleTimer <= 0) { state.bubbleTimer = 0.16; emitBubble(); }
+      updateEffects(dt);
+    }
+
+    function updatePlaying(dt) {
+      if (state.hitStop > 0) {
+        state.hitStop = Math.max(0, state.hitStop - dt);
+        return;
+      }
+      state.elapsed += dt;
+      state.depth = 120 + state.elapsed * 58;
+      const nz = zoneFor(state.elapsed);
+      if (nz !== state.zone) enterZone(nz);
+      if (state.invuln > 0 && state.dying <= 0) state.invuln = Math.max(0, state.invuln - dt);
+      if (state.comboTimer > 0) {
+        state.comboTimer -= dt;
+        if (state.comboTimer <= 0) { state.comboTimer = 0; state.combo = 0; }
+      }
+      state.charge = Math.min(100, state.charge + 3.2 * dt);
+      state.sinceBlackbox += dt;
+      const d = clamp(state.elapsed / 110, 0, 1);
+      const speed = W * (0.34 + 0.26 * d);
+      state.scroll += speed * dt;
+
+      if (state.dying > 0) {
+        state.dying -= dt;
+        updateEffects(dt);
+        if (state.dying <= 0) endGame();
+        return;
+      }
+      updatePlayer(dt);
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) spawnWave();
+      updateEntities(dt, speed);
+      checkCollisions();
+      state.bubbleTimer -= dt;
+      if (state.bubbleTimer <= 0) { state.bubbleTimer = 0.085; emitBubble(); }
+      state.rippleTimer -= dt;
+      if (state.rippleTimer <= 0) {
+        state.rippleTimer = 3.4;
+        pulses.push({ x: player.x, y: player.y, maxR: 108 * S, t: 0, dur: 2.8, soft: true });
+      }
+      updateEffects(dt);
+      paintHUD(false);
+    }
+
+    function verdictFor(score) {
+      if (score < 300) return { title: 'Hull breach. <em>The sea keeps its receipts.</em>', quip: 'You went down. The paperwork came back up. That counts as a salvage, technically.' };
+      if (score < 1200) return { title: 'A modest haul. <em>The eels send their regards.</em>', quip: 'Enough to cover the stamps. Not enough to cover the story at the pub.' };
+      if (score < 3000) return { title: 'A respectable haul. <em>The trench has filed a complaint.</em>', quip: 'You made the Narrows nervous. The adjuster is taking notes.' };
+      if (score < 6000) return { title: 'A serious haul. <em>The adjuster is sweating.</em>', quip: 'Keep this up and they will name a reef after you. Probably a small one.' };
+      return { title: 'An unreasonable haul. <em>They will name a reef after you.</em>', quip: 'The trench would like a word. Bring the paperwork and a lawyer who can swim.' };
+    }
+
+    /* ---------- state transitions ---------- */
+    function resetRun() {
+      entities = []; particles = []; popups = []; pulses = [];
+      keys.clear();
+      clearTimeout(zoneTimer);
+      if (zoneBanner) zoneBanner.classList.remove('is-show');
+      state.mode = 'playing';
+      state.elapsed = 0; state.depth = 120; state.score = 0; state.combo = 0; state.comboTimer = 0; state.maxMult = 1;
+      state.hull = MAX_HULL; state.items = 0; state.zone = 0; state.charge = 100; state.spawnTimer = 0.95;
+      state.sinceBlackbox = 0; state.invuln = 0; state.dying = 0; state.hitStop = 0; state.shake = 0;
+      state.flash = 0; state.flashColor = '#FF4B1F'; state.newBest = false; state.scroll = 0;
+      state.bubbleTimer = 0; state.rippleTimer = 1.2; state.palTarget = 0;
+      curPal = makePal(0);
+      player.x = W * 0.24; player.y = H * 0.52; player.vx = 0; player.vy = 0; player.rot = 0;
+      player.target = null; player.showReticle = false; player.activeTouch = null;
+      hudCache.score = ''; hudCache.mult = -1; hudCache.hot = null; hudCache.comboRatio = -1; hudCache.depth = '';
+      hudCache.hull = -1; hudCache.charge = -1; hudCache.ready = null; hudCache.zone = -1;
+      seedRun();
+    }
+
+    function startGame() {
+      Sound.unlock();
+      if (!W || !H) resizeCanvas();
+      resetRun();
+      showScreen(null);
+      stage.dataset.state = 'playing';
+      syncControls();
+      paintHUD(true);
+      Sound.ambient(true);
+      Sound.start();
+      liveStatus.textContent = 'Dive started. Steer with mouse, WASD or arrow keys. Press Space or click to fire a sonar ping.';
+      canvas.focus({ preventScroll: true });
+    }
+
+    function pauseGame() {
+      if (state.mode !== 'playing' || state.dying > 0) return;
+      state.mode = 'paused';
+      state.hitStop = 0;
+      state.shake = Math.min(state.shake, 4);
+      Sound.ambient(false);
+      Sound.tap();
+      keys.clear();
+      player.target = null; player.activeTouch = null; player.showReticle = false;
+      stage.dataset.state = 'paused';
+      syncControls();
+      showScreen('pause');
+      paintHUD(true);
+      liveStatus.textContent = 'Dive paused.';
+      resumeBtn.focus({ preventScroll: true });
+    }
+
+    function resumeGame() {
+      if (state.mode !== 'paused') return;
+      state.mode = 'playing';
+      Sound.ambient(true);
+      Sound.tap();
+      stage.dataset.state = 'playing';
+      syncControls();
+      showScreen(null);
+      paintHUD(true);
+      liveStatus.textContent = 'Dive resumed.';
+      canvas.focus({ preventScroll: true });
+    }
+
+    function endGame() {
+      if (state.mode === 'over') return;
+      state.mode = 'over';
+      state.dying = 0;
+      clearTimeout(zoneTimer);
+      if (zoneBanner) zoneBanner.classList.remove('is-show');
+      Sound.ambient(false);
+      keys.clear();
+      player.target = null; player.activeTouch = null; player.showReticle = false;
+      const finalScore = state.score;
+      const finalDepth = Math.max(120, Math.floor(state.depth));
+      state.newBest = finalScore > best && finalScore > 0;
+      if (state.newBest) { best = finalScore; store.set('mm_best_v1', best); }
+      if (finalDepth > bestDepth) { bestDepth = finalDepth; store.set('mm_best_depth_v1', bestDepth); }
+      paintBest();
+      const v = verdictFor(finalScore);
+      overTitle.innerHTML = v.title;
+      overQuip.textContent = v.quip;
+      overScore.textContent = finalScore.toLocaleString('en-US');
+      overDepth.textContent = finalDepth.toLocaleString('en-US') + ' m';
+      overChain.textContent = '×' + state.maxMult;
+      overBest.textContent = best.toLocaleString('en-US');
+      newBestEl.hidden = !state.newBest;
+      stage.dataset.state = 'over';
+      syncControls();
+      showScreen('over');
+      paintHUD(true);
+      liveStatus.textContent = `Hull breach. Final haul ${finalScore} points at ${finalDepth} metres.${state.newBest ? ' New record.' : ''}`;
+      if (state.newBest) Sound.record();
+      againBtn.focus({ preventScroll: true });
+    }
+
+    /* ---------- drawing ---------- */
+    function ridgeY(x, off, base, a1, a2, f1, f2, p1, p2) {
+      const u = (x + off) / Math.max(W, 1) * TAU;
+      return base + Math.sin(u * f1 + p1) * a1 + Math.sin(u * f2 + p2) * a2 + Math.sin(u * f2 * 1.9 + p1) * a2 * 0.3;
+    }
+    function drawBackground(time) {
+      const off = state.scroll;
+      const g = ctx2d.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, rgbOf(curPal.top));
+      g.addColorStop(1, rgbOf(curPal.bottom));
+      ctx2d.fillStyle = g;
+      ctx2d.fillRect(-50, -50, W + 100, H + 100);
+
+      // light shafts
+      ctx2d.save();
+      ctx2d.globalCompositeOperation = 'screen';
+      for (let i = 0; i < 3; i++) {
+        const bx = W * (0.16 + i * 0.3) + Math.sin(time * 0.09 + i * 1.9) * W * 0.03;
+        const bw = W * (0.06 + 0.02 * (i % 2));
+        const reach = W * 0.15;
+        const a = curPal.rayA * (0.7 + 0.3 * Math.sin(time * 0.42 + i * 2.1));
+        const rg = ctx2d.createLinearGradient(bx, 0, bx - reach, H);
+        rg.addColorStop(0, `rgba(${curPal.ray},${a.toFixed(3)})`);
+        rg.addColorStop(0.5, `rgba(${curPal.ray},${(a * 0.35).toFixed(3)})`);
+        rg.addColorStop(1, `rgba(${curPal.ray},0)`);
+        ctx2d.fillStyle = rg;
+        ctx2d.beginPath();
+        ctx2d.moveTo(bx - bw, 0); ctx2d.lineTo(bx + bw, 0);
+        ctx2d.lineTo(bx - reach + bw * 0.45, H); ctx2d.lineTo(bx - reach - bw * 0.95, H);
+        ctx2d.closePath(); ctx2d.fill();
+      }
+      ctx2d.restore();
+
+      // far ridge
+      ctx2d.beginPath();
+      ctx2d.moveTo(-50, H + 50);
+      for (let x = -50; x <= W + 50; x += 14) {
+        ctx2d.lineTo(x, ridgeY(x, off * 0.16, H * 0.69, H * 0.048, H * 0.036, 1.25, 2.6, 1.2, 0.4));
+      }
+      ctx2d.lineTo(W + 50, H + 50); ctx2d.closePath();
+      ctx2d.fillStyle = rgbOf(curPal.far); ctx2d.fill();
+
+      // sounding chart lines
+      ctx2d.save();
+      ctx2d.strokeStyle = 'rgba(214,240,231,0.065)';
+      ctx2d.lineWidth = 1;
+      for (let j = 0; j < 4; j++) {
+        ctx2d.beginPath();
+        for (let x = -50; x <= W + 50; x += 22) {
+          const u = (x + off * 0.08) / Math.max(W, 1) * TAU;
+          const y = H * (0.14 + j * 0.14) + Math.sin(u * 1.15 + j * 1.4) * H * 0.016 + Math.sin(u * 2.6 + j * 0.8) * H * 0.006;
+          if (x === -50) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+        }
+        ctx2d.stroke();
+      }
+      ctx2d.restore();
+
+      // near ridge
+      ctx2d.beginPath();
+      ctx2d.moveTo(-50, H + 50);
+      for (let x = -50; x <= W + 50; x += 12) {
+        ctx2d.lineTo(x, ridgeY(x, off * 0.46, H * 0.865, H * 0.036, H * 0.026, 1.55, 3.4, 2.4, 1.1));
+      }
+      ctx2d.lineTo(W + 50, H + 50); ctx2d.closePath();
+      ctx2d.fillStyle = rgbOf(curPal.near); ctx2d.fill();
+
+      ctx2d.save();
+      ctx2d.beginPath();
+      for (let x = -50; x <= W + 50; x += 12) {
+        const y = ridgeY(x, off * 0.46, H * 0.865, H * 0.036, H * 0.026, 1.55, 3.4, 2.4, 1.1);
+        if (x === -50) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+      }
+      ctx2d.strokeStyle = rgbaOf(curPal.accent, 0.16);
+      ctx2d.lineWidth = 1;
+      ctx2d.stroke();
+      ctx2d.restore();
+
+      // drifting motes
+      const span = W + 60;
+      for (let i = 0; i < plankton.length; i++) {
+        const p = plankton[i];
+        const x = ((p.x * span - off * p.z * 0.42) % span + span) % span - 30;
+        const y = p.y * H + Math.sin(time * p.speed + p.ph) * 7;
+        const a = 0.08 + 0.18 * Math.abs(Math.sin(time * 0.55 * p.speed + p.ph));
+        ctx2d.fillStyle = rgbaOf(curPal.dot, a);
+        ctx2d.beginPath();
+        ctx2d.arc(x, y, p.r * S * 0.8, 0, TAU);
+        ctx2d.fill();
+      }
+    }
+
+    function drawGlow(key, x, y, radius, alpha) {
+      const sprite = glows[key];
+      if (!sprite) return;
+      ctx2d.save();
+      ctx2d.globalCompositeOperation = 'lighter';
+      ctx2d.globalAlpha = clamp(alpha, 0, 1);
+      ctx2d.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+      ctx2d.restore();
+    }
+
+    function drawCrate(x, y, rot, time, e) {
+      drawGlow('cream', x, y, 52 * S, 0.24 + 0.06 * Math.sin(e.age * 3 + e.phase));
+      ctx2d.save();
+      ctx2d.translate(x, y); ctx2d.rotate(rot); ctx2d.scale(S, S);
+      ctx2d.fillStyle = '#C58F4C'; ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.5; ctx2d.lineJoin = 'round';
+      ctx2d.beginPath(); ctx2d.rect(-13, -11, 26, 22); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.fillStyle = '#DCA961';
+      ctx2d.beginPath(); ctx2d.rect(-14.5, -13.5, 29, 5.5); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.fillStyle = '#7A532C';
+      ctx2d.fillRect(-6.5, -8, 3, 19); ctx2d.fillRect(3.5, -8, 3, 19);
+      ctx2d.fillStyle = '#EFE8D8'; ctx2d.fillRect(-6, -3.2, 12, 8.4);
+      ctx2d.fillStyle = '#2A1B0E'; ctx2d.font = '700 5.5px "DM Mono", monospace'; ctx2d.textAlign = 'center'; ctx2d.textBaseline = 'middle';
+      ctx2d.fillText('M&M', 0, 1.2);
+      ctx2d.strokeStyle = 'rgba(243,236,220,0.55)'; ctx2d.lineWidth = 1;
+      ctx2d.beginPath(); ctx2d.moveTo(-11, -8); ctx2d.lineTo(-8.8, -8); ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    function drawBottle(x, y, rot, time, e) {
+      drawGlow('teal', x, y, 50 * S, 0.3 + 0.08 * Math.sin(e.age * 3 + e.phase));
+      ctx2d.save();
+      ctx2d.translate(x, y); ctx2d.rotate(rot * 0.9); ctx2d.scale(S, S);
+      ctx2d.fillStyle = 'rgba(150,232,212,0.22)'; ctx2d.strokeStyle = '#C4F1E4'; ctx2d.lineWidth = 1.5; ctx2d.lineJoin = 'round';
+      ctx2d.beginPath();
+      ctx2d.moveTo(-8, 12); ctx2d.lineTo(-8, -6); ctx2d.quadraticCurveTo(-8, -12, -3.2, -14.5);
+      ctx2d.lineTo(-3.2, -22); ctx2d.lineTo(3.2, -22); ctx2d.lineTo(3.2, -14.5);
+      ctx2d.quadraticCurveTo(8, -12, 8, -6); ctx2d.lineTo(8, 12); ctx2d.quadraticCurveTo(8, 15, 5, 15);
+      ctx2d.lineTo(-5, 15); ctx2d.quadraticCurveTo(-8, 15, -8, 12); ctx2d.closePath();
+      ctx2d.fill(); ctx2d.stroke();
+      ctx2d.fillStyle = '#D9A45C'; ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.3;
+      ctx2d.beginPath(); ctx2d.rect(-4, -27.5, 8, 6); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.save(); ctx2d.rotate(-0.32);
+      ctx2d.fillStyle = '#F3ECDC'; ctx2d.fillRect(-4.5, -4, 9, 15);
+      ctx2d.strokeStyle = '#B23A14'; ctx2d.lineWidth = 1.3;
+      ctx2d.beginPath(); ctx2d.moveTo(0, -4); ctx2d.lineTo(0, 11); ctx2d.stroke();
+      ctx2d.restore();
+      ctx2d.strokeStyle = 'rgba(243,236,220,0.75)'; ctx2d.lineWidth = 1.4; ctx2d.lineCap = 'round';
+      ctx2d.beginPath(); ctx2d.moveTo(-5, 9); ctx2d.lineTo(-5, -5); ctx2d.stroke();
+      ctx2d.restore();
+    }
+
+    function drawBlackbox(x, y, rot, time, e) {
+      const pulse = 0.5 + 0.5 * Math.sin(e.age * 5 + e.phase);
+      drawGlow('orange', x, y, 66 * S, 0.4 + 0.18 * pulse);
+      ctx2d.save();
+      ctx2d.translate(x, y); ctx2d.rotate(rot); ctx2d.scale(S, S);
+      ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.6; ctx2d.lineCap = 'round';
+      ctx2d.beginPath(); ctx2d.moveTo(6, -11); ctx2d.lineTo(10, -26); ctx2d.stroke();
+      ctx2d.fillStyle = '#FF4B1F';
+      ctx2d.beginPath(); ctx2d.arc(10, -27, 2.6 + pulse * 1.1, 0, TAU); ctx2d.fill();
+      ctx2d.strokeStyle = `rgba(255,180,130,${(0.25 + 0.55 * pulse).toFixed(2)})`; ctx2d.lineWidth = 1.3;
+      ctx2d.beginPath(); ctx2d.arc(10, -27, 7 + pulse * 3, -1.15, -0.1); ctx2d.stroke();
+      ctx2d.beginPath(); ctx2d.arc(10, -27, 12 + pulse * 4, -1.15, -0.1); ctx2d.stroke();
+      ctx2d.fillStyle = '#FF4B1F'; ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.6; ctx2d.lineJoin = 'round';
+      ctx2d.beginPath(); ctx2d.rect(-13, -11, 26, 22); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.fillStyle = '#0B2226'; ctx2d.fillRect(-9, -7, 12, 8);
+      ctx2d.fillStyle = '#F3ECDC'; ctx2d.fillRect(-7, -4.5, 3, 2); ctx2d.fillRect(-2, -4.5, 2, 2);
+      ctx2d.fillStyle = '#FFD08A'; ctx2d.fillRect(-9, 4, 18, 2);
+      ctx2d.fillStyle = '#09191B'; ctx2d.font = '700 5.5px "DM Mono", monospace'; ctx2d.textAlign = 'left'; ctx2d.textBaseline = 'alphabetic';
+      ctx2d.fillText('BEACON', -9, 10.2);
+      ctx2d.restore();
+    }
+
+    function drawMine(x, y, rot, time, e) {
+      drawGlow('red', x, y, 50 * S, 0.2 + 0.07 * Math.sin(time * 5 + e.phase));
+      ctx2d.save();
+      ctx2d.translate(x, y); ctx2d.rotate(rot); ctx2d.scale(S, S);
+      ctx2d.fillStyle = '#244247'; ctx2d.strokeStyle = '#8FAEA6'; ctx2d.lineWidth = 1.2; ctx2d.lineJoin = 'round';
+      for (let i = 0; i < 8; i++) {
+        ctx2d.save(); ctx2d.rotate(i * TAU / 8);
+        ctx2d.beginPath(); ctx2d.moveTo(-3.2, -11.5); ctx2d.lineTo(0, -23); ctx2d.lineTo(3.2, -11.5); ctx2d.closePath();
+        ctx2d.fill(); ctx2d.stroke();
+        ctx2d.restore();
+      }
+      ctx2d.fillStyle = '#132C31'; ctx2d.strokeStyle = '#B9D3CB'; ctx2d.lineWidth = 1.6;
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 13.5, 0, TAU); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.strokeStyle = 'rgba(143,174,166,0.55)'; ctx2d.lineWidth = 1.2;
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 8, 0, TAU); ctx2d.stroke();
+      ctx2d.strokeStyle = 'rgba(243,236,220,0.55)'; ctx2d.lineWidth = 1.4; ctx2d.lineCap = 'round';
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 11, -2.45, -1.5); ctx2d.stroke();
+      const blink = 0.55 + 0.45 * Math.sin(time * 8 + e.phase);
+      ctx2d.fillStyle = `rgba(255,75,31,${blink.toFixed(2)})`;
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 3.2, 0, TAU); ctx2d.fill();
+      ctx2d.fillStyle = 'rgba(255,220,190,0.9)';
+      ctx2d.beginPath(); ctx2d.arc(-0.8, -0.8, 1.1, 0, TAU); ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function drawJelly(x, y, rot, time, e) {
+      drawGlow('orange', x, y - 4 * S, 54 * S, 0.18 + 0.05 * Math.sin(time * 3 + e.phase));
+      ctx2d.save();
+      ctx2d.translate(x, y); ctx2d.rotate(rot); ctx2d.scale(S, S);
+      ctx2d.lineCap = 'round'; ctx2d.lineWidth = 1.5;
+      for (let i = 0; i < 5; i++) {
+        const tx = -10 + i * 5;
+        const wob = Math.sin(time * 4.2 + i * 1.3 + e.phase) * 4;
+        ctx2d.strokeStyle = `rgba(255,190,158,${(0.75 - i * 0.05).toFixed(2)})`;
+        ctx2d.beginPath(); ctx2d.moveTo(tx, 1);
+        ctx2d.quadraticCurveTo(tx + wob, 12, tx + wob * 0.6 - 1.5, 21 + (i % 2) * 4);
+        ctx2d.stroke();
+      }
+      const bellGrad = ctx2d.createLinearGradient(0, -21, 0, 6);
+      bellGrad.addColorStop(0, '#FFD3B8'); bellGrad.addColorStop(1, '#FF8A62');
+      ctx2d.fillStyle = bellGrad; ctx2d.strokeStyle = '#FFE9D9'; ctx2d.lineWidth = 1.5;
+      ctx2d.beginPath();
+      ctx2d.moveTo(-16, 2); ctx2d.bezierCurveTo(-17, -14, -9, -22, 0, -22);
+      ctx2d.bezierCurveTo(9, -22, 17, -14, 16, 2);
+      ctx2d.bezierCurveTo(11, 7, 6, -1, 0, 4);
+      ctx2d.bezierCurveTo(-6, -1, -11, 7, -16, 2);
+      ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.strokeStyle = 'rgba(243,236,220,0.65)'; ctx2d.lineWidth = 1.4; ctx2d.lineCap = 'round';
+      ctx2d.beginPath(); ctx2d.moveTo(-8, -11); ctx2d.quadraticCurveTo(-3, -18, 4, -17); ctx2d.stroke();
+      ctx2d.fillStyle = 'rgba(255,243,214,0.7)';
+      ctx2d.beginPath(); ctx2d.arc(-4, -8, 2, 0, TAU); ctx2d.arc(4, -7, 1.6, 0, TAU); ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function drawStun(e, time) {
+      ctx2d.save();
+      ctx2d.translate(e.x, e.y); ctx2d.rotate(time * 4.5 * (e.spinDir || 1)); ctx2d.scale(S, S);
+      ctx2d.strokeStyle = 'rgba(255,214,160,0.9)'; ctx2d.lineWidth = 1.5; ctx2d.setLineDash([3.5, 5]);
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 29, 0, TAU); ctx2d.stroke();
+      ctx2d.setLineDash([]);
+      ctx2d.fillStyle = '#FFE0B8';
+      for (let i = 0; i < 3; i++) {
+        const a = i * TAU / 3;
+        ctx2d.beginPath(); ctx2d.arc(Math.cos(a) * 29, Math.sin(a) * 29, 2.1, 0, TAU); ctx2d.fill();
+      }
+      ctx2d.restore();
+    }
+
+    function drawEntities(time) {
+      for (const e of entities) {
+        if (e.dead) continue;
+        if (e.x < -110 || e.x > W + 170) continue;
+        if (e.magnet) {
+          ctx2d.save();
+          ctx2d.strokeStyle = 'rgba(255,224,164,0.5)'; ctx2d.lineWidth = 1.2;
+          ctx2d.setLineDash([3, 7]); ctx2d.lineDashOffset = -time * 40;
+          ctx2d.beginPath(); ctx2d.moveTo(player.x, player.y); ctx2d.lineTo(e.x, e.y); ctx2d.stroke();
+          ctx2d.restore();
+        }
+        if (e.kind === 'crate') drawCrate(e.x, e.y, e.rot, time, e);
+        else if (e.kind === 'bottle') drawBottle(e.x, e.y, e.rot, time, e);
+        else if (e.kind === 'blackbox') drawBlackbox(e.x, e.y, e.rot, time, e);
+        else if (e.kind === 'mine') drawMine(e.x, e.y, e.rot, time, e);
+        else if (e.kind === 'jelly') drawJelly(e.x, e.y, e.rot, time, e);
+        if (e.stun > 0) drawStun(e, time);
+      }
+    }
+
+    function drawPlayer(time) {
+      if (state.mode === 'over' || state.dying > 0) return;
+      const p = player;
+      const bob = state.mode === 'playing' ? Math.sin(time * 2.4) * 1.2 * S : 0;
+      const px = p.x, py = p.y + bob;
+      const invuln = state.mode === 'playing' && state.invuln > 0 && state.dying <= 0;
+      let alpha = 1;
+      if (invuln) alpha = Math.floor(time * 16) % 2 === 0 ? 0.38 : 1;
+
+      drawGlow('cream', px, py, 54 * S, 0.3 * alpha);
+      if (invuln) {
+        ctx2d.save();
+        ctx2d.translate(px, py); ctx2d.rotate(time * 1.2);
+        ctx2d.strokeStyle = `rgba(243,236,220,${(0.34 + 0.14 * Math.sin(time * 8)).toFixed(3)})`;
+        ctx2d.lineWidth = 1.3 * S; ctx2d.setLineDash([5 * S, 5 * S]);
+        ctx2d.beginPath(); ctx2d.arc(0, 0, 27 * S, 0, TAU); ctx2d.stroke();
+        ctx2d.restore();
+      }
+
+      ctx2d.save();
+      ctx2d.globalAlpha = alpha;
+      ctx2d.translate(px, py);
+      ctx2d.rotate(p.rot + (state.mode === 'idle' ? Math.sin(time * 0.8) * 0.025 : 0));
+      ctx2d.scale(S, S);
+
+      // searchlight cone
+      ctx2d.save();
+      ctx2d.globalCompositeOperation = 'screen';
+      const cone = ctx2d.createLinearGradient(16, 0, 150, 0);
+      cone.addColorStop(0, 'rgba(255,236,180,0.30)');
+      cone.addColorStop(0.5, 'rgba(255,236,180,0.10)');
+      cone.addColorStop(1, 'rgba(255,236,180,0)');
+      ctx2d.fillStyle = cone;
+      ctx2d.beginPath(); ctx2d.moveTo(17, -5); ctx2d.lineTo(152, -46); ctx2d.lineTo(152, 46); ctx2d.lineTo(17, 5); ctx2d.closePath(); ctx2d.fill();
+      ctx2d.restore();
+
+      // thruster flame
+      const flick = 0.75 + Math.sin(time * 32) * 0.2 + Math.random() * 0.08;
+      ctx2d.fillStyle = 'rgba(255,150,80,0.9)';
+      ctx2d.beginPath(); ctx2d.moveTo(-25, -4.5); ctx2d.lineTo(-36 - flick * 11, 0); ctx2d.lineTo(-25, 4.5); ctx2d.closePath(); ctx2d.fill();
+      ctx2d.fillStyle = 'rgba(255,236,190,0.9)';
+      ctx2d.beginPath(); ctx2d.moveTo(-25, -2.4); ctx2d.lineTo(-32 - flick * 6, 0); ctx2d.lineTo(-25, 2.4); ctx2d.closePath(); ctx2d.fill();
+
+      // propeller
+      ctx2d.save();
+      ctx2d.translate(-28, 0); ctx2d.rotate(time * 15);
+      ctx2d.fillStyle = 'rgba(243,236,220,0.85)';
+      for (let i = 0; i < 2; i++) {
+        ctx2d.save(); ctx2d.rotate(i * Math.PI);
+        ctx2d.beginPath(); ctx2d.ellipse(0, -9, 1.7, 9, 0, 0, TAU); ctx2d.fill();
+        ctx2d.restore();
+      }
+      ctx2d.restore();
+
+      // tail fin
+      ctx2d.fillStyle = '#C8923F'; ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.4; ctx2d.lineJoin = 'round';
+      ctx2d.beginPath(); ctx2d.moveTo(-17, -4.5); ctx2d.lineTo(-29, -13); ctx2d.lineTo(-26, 0); ctx2d.lineTo(-29, 13); ctx2d.lineTo(-17, 4.5); ctx2d.closePath(); ctx2d.fill(); ctx2d.stroke();
+
+      // skid + hook arm
+      ctx2d.strokeStyle = '#C8923F'; ctx2d.lineWidth = 2.1; ctx2d.lineCap = 'round'; ctx2d.lineJoin = 'round';
+      ctx2d.beginPath(); ctx2d.moveTo(-11, 15); ctx2d.lineTo(-8, 22.5); ctx2d.lineTo(10, 22.5); ctx2d.stroke();
+      ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.8;
+      ctx2d.beginPath(); ctx2d.moveTo(14, 12); ctx2d.lineTo(21, 17); ctx2d.lineTo(21, 22); ctx2d.stroke();
+      ctx2d.beginPath(); ctx2d.arc(19, 24, 3.4, -0.3, Math.PI * 1.1); ctx2d.stroke();
+
+      // hull
+      ctx2d.fillStyle = '#E2AE4E'; ctx2d.strokeStyle = '#F7EFDD'; ctx2d.lineWidth = 1.7;
+      ctx2d.beginPath(); ctx2d.ellipse(0, 0, 21, 12.5, 0, 0, TAU); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.save();
+      ctx2d.beginPath(); ctx2d.ellipse(0, 0, 21, 12.5, 0, 0, TAU); ctx2d.clip();
+      ctx2d.fillStyle = '#FF4B1F'; ctx2d.fillRect(-0.5, -14, 5, 28);
+      const sheen = ctx2d.createLinearGradient(0, -13, 0, 2);
+      sheen.addColorStop(0, 'rgba(255,247,226,0.42)'); sheen.addColorStop(1, 'rgba(255,247,226,0)');
+      ctx2d.fillStyle = sheen; ctx2d.fillRect(-21, -13, 42, 15);
+      ctx2d.restore();
+
+      // hatch + antenna
+      ctx2d.fillStyle = '#B8862F'; ctx2d.strokeStyle = '#F3ECDC'; ctx2d.lineWidth = 1.4;
+      ctx2d.beginPath(); ctx2d.rect(-7, -18, 10, 6); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.beginPath(); ctx2d.moveTo(-7, -17); ctx2d.lineTo(-12, -27); ctx2d.stroke();
+      ctx2d.fillStyle = '#FF4B1F'; ctx2d.beginPath(); ctx2d.arc(-12.5, -28, 2.2, 0, TAU); ctx2d.fill();
+
+      // porthole
+      ctx2d.fillStyle = '#0A2025'; ctx2d.strokeStyle = '#F7EFDD'; ctx2d.lineWidth = 2.1;
+      ctx2d.beginPath(); ctx2d.arc(7.5, 0, 6.7, 0, TAU); ctx2d.fill(); ctx2d.stroke();
+      ctx2d.fillStyle = '#1C5B55'; ctx2d.beginPath(); ctx2d.arc(7.5, 0, 4.1, 0, TAU); ctx2d.fill();
+      ctx2d.strokeStyle = 'rgba(243,236,220,0.8)'; ctx2d.lineWidth = 1.2; ctx2d.lineCap = 'round';
+      ctx2d.beginPath(); ctx2d.arc(7.5, 0, 4.1, -2.6, -1.35); ctx2d.stroke();
+
+      // rivets + nose lamp
+      ctx2d.fillStyle = 'rgba(9,25,27,0.5)';
+      for (const [rx, ry] of [[-11, 0], [16, 8], [16, -8], [-4, 9.5]]) { ctx2d.beginPath(); ctx2d.arc(rx, ry, 1.1, 0, TAU); ctx2d.fill(); }
+      ctx2d.fillStyle = '#FFF0C8'; ctx2d.beginPath(); ctx2d.arc(20.2, -1, 2.1, 0, TAU); ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function drawParticles() {
+      for (const p of particles) {
+        const k = clamp(p.t / p.dur, 0, 1);
+        const a = 1 - k;
+        if (p.type === 'bubble') {
+          ctx2d.save();
+          ctx2d.globalAlpha = a * 0.6; ctx2d.strokeStyle = p.color; ctx2d.lineWidth = 1;
+          ctx2d.beginPath(); ctx2d.arc(p.x, p.y, Math.max(0.5, p.size), 0, TAU); ctx2d.stroke();
+          ctx2d.globalAlpha = a * 0.28; ctx2d.strokeStyle = '#FFFFFF';
+          ctx2d.beginPath(); ctx2d.arc(p.x - p.size * 0.28, p.y - p.size * 0.28, Math.max(0.3, p.size * 0.34), 0, TAU); ctx2d.stroke();
+          ctx2d.restore();
+        } else if (p.type === 'spark') {
+          ctx2d.save();
+          ctx2d.globalAlpha = a; ctx2d.strokeStyle = p.color; ctx2d.lineWidth = Math.max(1, p.size * 0.7); ctx2d.lineCap = 'round';
+          const len = Math.hypot(p.vx, p.vy) || 1;
+          const s = Math.min(10 * S, len * 0.035);
+          ctx2d.beginPath(); ctx2d.moveTo(p.x, p.y); ctx2d.lineTo(p.x - p.vx / len * s, p.y - p.vy / len * s); ctx2d.stroke();
+          ctx2d.restore();
+        } else if (p.type === 'ring') {
+          ctx2d.save();
+          ctx2d.globalAlpha = a * 0.8; ctx2d.strokeStyle = p.color; ctx2d.lineWidth = 2 * S;
+          ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.size, 0, TAU); ctx2d.stroke();
+          ctx2d.restore();
+        } else {
+          ctx2d.save();
+          ctx2d.globalAlpha = a; ctx2d.fillStyle = p.color;
+          ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.size * (0.5 + 0.5 * a), 0, TAU); ctx2d.fill();
+          ctx2d.restore();
+        }
+      }
+    }
+
+    function drawPulses() {
+      for (const p of pulses) {
+        const k = clamp(p.t / p.dur, 0, 1);
+        const r = easeOutCubic(k) * p.maxR;
+        if (p.soft) {
+          const a = Math.sin(Math.min(1, k * 1.2) * Math.PI) * 0.16 * (1 - k * 0.4);
+          ctx2d.save();
+          ctx2d.strokeStyle = `rgba(198,240,228,${a.toFixed(3)})`; ctx2d.lineWidth = 1.1;
+          ctx2d.beginPath(); ctx2d.arc(p.x, p.y, r, 0, TAU); ctx2d.stroke();
+          ctx2d.restore();
+        } else {
+          const a = Math.pow(1 - k, 1.6);
+          ctx2d.save();
+          ctx2d.globalCompositeOperation = 'lighter';
+          ctx2d.strokeStyle = `rgba(196,246,232,${(a * 0.9).toFixed(3)})`;
+          ctx2d.lineWidth = (p.main ? 3 : 2) * S * (1 - k * 0.5);
+          ctx2d.beginPath(); ctx2d.arc(p.x, p.y, r, 0, TAU); ctx2d.stroke();
+          if (p.main) {
+            ctx2d.strokeStyle = `rgba(255,190,120,${(a * 0.5).toFixed(3)})`; ctx2d.lineWidth = 1.4 * S;
+            ctx2d.beginPath(); ctx2d.arc(p.x, p.y, r * 0.8, 0, TAU); ctx2d.stroke();
+            ctx2d.strokeStyle = `rgba(196,246,232,${(a * 0.28).toFixed(3)})`; ctx2d.lineWidth = 1.2 * S;
+            ctx2d.beginPath(); ctx2d.arc(p.x, p.y, r * 0.55, 0, TAU); ctx2d.stroke();
+          }
+          ctx2d.restore();
+        }
+      }
+    }
+
+    function drawPopups() {
+      ctx2d.save();
+      ctx2d.textAlign = 'center'; ctx2d.textBaseline = 'middle'; ctx2d.lineJoin = 'round';
+      for (const p of popups) {
+        const k = clamp(p.t / p.dur, 0, 1);
+        const a = k < 0.12 ? k / 0.12 : k > 0.7 ? Math.max(0, (1 - k) / 0.3) : 1;
+        const size = (p.big ? 15.5 : 12.5) * S;
+        const y = p.y - 10 * S * easeOutCubic(k);
+        ctx2d.globalAlpha = clamp(a, 0, 1);
+        ctx2d.font = `600 ${size}px "DM Mono", monospace`;
+        const label = p.text + (p.sub ? '  ' + p.sub : '');
+        ctx2d.lineWidth = 3.2 * S; ctx2d.strokeStyle = 'rgba(4,16,19,0.78)';
+        ctx2d.strokeText(label, p.x, y);
+        ctx2d.fillStyle = p.color || '#FFE0A6';
+        ctx2d.fillText(label, p.x, y);
+      }
+      ctx2d.restore();
+    }
+
+    function drawReticle(time) {
+      if (state.mode !== 'playing' || !player.target || !player.showReticle || state.dying > 0) return;
+      const t = player.target;
+      ctx2d.save();
+      ctx2d.translate(t.x, t.y); ctx2d.rotate(time * 1.4);
+      ctx2d.strokeStyle = 'rgba(255,236,200,0.72)'; ctx2d.lineWidth = 1.2;
+      ctx2d.beginPath(); ctx2d.arc(0, 0, 9 * S, 0, TAU); ctx2d.stroke();
+      for (let i = 0; i < 4; i++) {
+        ctx2d.save(); ctx2d.rotate(i * Math.PI / 2);
+        ctx2d.beginPath(); ctx2d.moveTo(0, -14 * S); ctx2d.lineTo(0, -18 * S); ctx2d.stroke();
+        ctx2d.restore();
+      }
+      ctx2d.restore();
+      ctx2d.save();
+      ctx2d.fillStyle = 'rgba(255,236,200,0.85)';
+      ctx2d.beginPath(); ctx2d.arc(t.x, t.y, 1.6 * S, 0, TAU); ctx2d.fill();
+      ctx2d.restore();
+    }
+
+    function render() {
+      if (!W || !H) return;
+      const now = performance.now() / 1000;
+      if (state.mode !== 'paused') state.renderTime = now;
+      const time = state.renderTime;
+      ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx2d.clearRect(0, 0, W, H);
+      let sx = 0, sy = 0;
+      if (state.shake > 0.2 && state.mode === 'playing') {
+        sx = (Math.random() * 2 - 1) * state.shake;
+        sy = (Math.random() * 2 - 1) * state.shake;
+      }
+      ctx2d.save();
+      ctx2d.translate(sx, sy);
+      drawBackground(time);
+      drawEntities(time);
+      drawPlayer(time);
+      drawParticles();
+      drawPulses();
+      drawPopups();
+      ctx2d.restore();
+      drawReticle(time);
+      if (vignette) ctx2d.drawImage(vignette, 0, 0, W, H);
+      if (state.mode === 'playing' && state.hull === 1 && state.dying <= 0) {
+        const a = 0.22 + 0.16 * Math.sin(time * 6.5);
+        ctx2d.save();
+        ctx2d.strokeStyle = `rgba(255,75,31,${a.toFixed(3)})`;
+        ctx2d.lineWidth = 3 * S;
+        ctx2d.strokeRect(1.5 * S, 1.5 * S, W - 3 * S, H - 3 * S);
+        ctx2d.restore();
+      }
+      if (state.flash > 0.01) {
+        ctx2d.save();
+        ctx2d.globalAlpha = clamp(state.flash * 0.58, 0, 0.55);
+        ctx2d.fillStyle = state.flashColor;
+        ctx2d.fillRect(0, 0, W, H);
+        ctx2d.restore();
+      }
+    }
+
+    /* ---------- frame loop ---------- */
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!onScreen) { lastTime = now; return; }
+      let dt = (now - lastTime) / 1000;
+      lastTime = now;
+      if (!Number.isFinite(dt) || dt <= 0) dt = 1 / 60;
+      dt = Math.min(dt, 0.034);
+      if (state.mode === 'playing') {
+        updatePlaying(dt);
+      } else if (state.mode === 'idle') {
+        updateIdle(dt);
+      } else if (state.mode === 'over') {
+        updateEffects(dt);
+        state.scroll += W * 0.018 * dt;
+        state.rippleTimer -= dt;
+        if (state.rippleTimer <= 0) {
+          state.rippleTimer = 3.2;
+          pulses.push({ x: player.x, y: player.y, maxR: 150 * S, t: 0, dur: 2.8, soft: true });
+        }
+      } else if (state.mode === 'paused') {
+        return;
+      }
+      render();
+    }
+
+    /* ---------- input ---------- */
+    function localPoint(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: clamp((e.clientX - r.left) * (W / r.width), padX(), W - padX()),
+        y: clamp((e.clientY - r.top) * (H / r.height), padY(), H - padY())
+      };
+    }
+    function setPointerTarget(e, reticle) {
+      player.target = localPoint(e);
+      player.showReticle = reticle;
+    }
+    canvas.addEventListener('pointermove', e => {
+      if (state.mode !== 'playing' || state.dying > 0) return;
+      if (e.pointerType === 'mouse') { setPointerTarget(e, true); return; }
+      if (player.activeTouch === e.pointerId) {
+        setPointerTarget(e, true);
+        if (e.cancelable) e.preventDefault();
+      }
+    });
+    canvas.addEventListener('pointerdown', e => {
+      if (state.mode !== 'playing' || state.dying > 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      Sound.unlock();
+      canvas.focus({ preventScroll: true });
+      setPointerTarget(e, true);
+      if (e.pointerType === 'mouse') {
+        firePulse();
+      } else {
+        player.activeTouch = e.pointerId;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (e.cancelable) e.preventDefault();
+    });
+    function releasePointer(e) {
+      if (player.activeTouch === e.pointerId) {
+        player.activeTouch = null;
+        player.showReticle = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+    canvas.addEventListener('pointerup', releasePointer);
+    canvas.addEventListener('pointercancel', releasePointer);
+    canvas.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse' && player.activeTouch === null) {
+        player.target = null;
+        player.showReticle = false;
+      }
+    });
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+    window.addEventListener('keydown', e => {
+      const t = e.target;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+      if (typing) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const code = e.code;
+      const active = document.activeElement;
+      const inConsole = consoleEl.contains(active);
+
+      if (state.mode === 'playing') {
+        if (code === 'KeyP' || code === 'Escape') { e.preventDefault(); pauseGame(); return; }
+        if (MOVE_CODES.indexOf(code) !== -1) {
+          e.preventDefault();
+          if (!e.repeat) { keys.add(code); player.target = null; player.showReticle = false; }
+          return;
+        }
+        if (code === 'Space') {
+          e.preventDefault();
+          if (!e.repeat) firePulse();
+          return;
+        }
+        return;
+      }
+      if (state.mode === 'paused') {
+        if (code === 'KeyP' || code === 'Escape') { e.preventDefault(); resumeGame(); return; }
+        if (code === 'Enter' && active !== resumeBtn) {
+          if (inConsole || active === document.body) { e.preventDefault(); resumeGame(); }
+        }
+        return;
+      }
+      if (state.mode === 'over') {
+        if (code === 'KeyR' && !e.repeat) { e.preventDefault(); startGame(); return; }
+        if ((code === 'Enter' || code === 'Space') && !e.repeat) {
+          if (active === againBtn) return;
+          if (inConsole || active === document.body) { e.preventDefault(); startGame(); }
+        }
+        return;
+      }
+      // idle: Enter / Space on the focused start button is handled natively
+    });
+    window.addEventListener('keyup', e => { keys.delete(e.code); });
+    window.addEventListener('blur', () => {
+      keys.clear();
+      if (state.mode === 'playing' && state.dying <= 0) pauseGame();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.mode === 'playing' && state.dying <= 0) pauseGame();
+    });
+
+    if (startBtn) startBtn.addEventListener('click', startGame);
+    if (resumeBtn) resumeBtn.addEventListener('click', resumeGame);
+    if (againBtn) againBtn.addEventListener('click', startGame);
+    if (pauseBtn) pauseBtn.addEventListener('click', () => { pauseGame(); });
+    if (pulseBtn) pulseBtn.addEventListener('click', () => {
+      firePulse();
+      if (state.mode === 'playing') canvas.focus({ preventScroll: true });
+    });
+
+    if (heroPlay) {
+      heroPlay.addEventListener('click', () => {
+        Sound.unlock();
+        const rect = consoleEl.getBoundingClientRect();
+        const targetY = rect.top + (window.scrollY || window.pageYOffset || 0) - Math.max(84, (window.innerHeight - rect.height) / 2);
+        try {
+          window.scrollTo({ top: Math.max(0, targetY), behavior: REDUCED ? 'auto' : 'smooth' });
+        } catch (err) {
+          consoleEl.scrollIntoView();
+        }
+        startGame();
+      });
+    }
+
+    /* ---------- intersection & resize ---------- */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        for (const en of entries) {
+          onScreen = en.isIntersecting;
+          if (en.isIntersecting) {
+            gameSeen = true;
+            lastTime = performance.now();
+          } else if (state.mode === 'playing' && gameSeen) {
+            pauseGame();
+          }
+        }
+      }, { threshold: 0.08 });
+      io.observe(stage);
+    } else {
+      onScreen = true;
+      gameSeen = true;
+    }
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => resizeCanvas());
+      ro.observe(stage);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 120));
+
+    /* ---------- boot ---------- */
+    resizeCanvas();
+    if (!W || !H) {
+      W = 1280; H = 590; DPR = 1; S = 1.1;
+      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      buildSprites(); buildVignette();
+    }
+    state.mode = 'idle';
+    player.x = W * 0.76; player.y = H * 0.54;
+    // a little drift traffic so the idle sonar feed is alive on first sight
+    [['crate', 1, 0.88], ['bottle', 4, 1.01], ['mine', 2, 1.14], ['blackbox', 0, 1.27], ['jelly', 5, 1.4]].forEach(([kind, lane, xf]) => spawnEntity(kind, laneY(lane), W * xf));
+    paintBest();
+    paintHUD(true);
+    stage.dataset.state = 'idle';
+    syncControls();
+    showScreen('start');
+    requestAnimationFrame(frame);
+  })();
+})();
+
+</script>
+</body>
+</html>
